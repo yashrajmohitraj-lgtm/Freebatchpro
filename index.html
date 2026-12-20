@@ -7,341 +7,565 @@
   <meta name="description" content="Study links, batch updates, and daily focus tools across 11+ platforms organized in one clean place by MR. No sign-up required." />
   <meta name="theme-color" content="#F5B727" />
   <meta property="og:title" content="FreeBatchPro — Stop paying for courses." />
-  <meta property="og:description" content="Batch updates, study links & built-in focus tools organized by MR. No sign-up needed." />
+  <meta property="og:description" content="Batch updates, study links, lectures & focus tools organized by MR. No sign-up needed." />
   <meta property="og:type" content="website" />
-  <!-- GOOGLE SEARCH CONSOLE: <meta name="google-site-verification" content="YOUR_CODE" /> -->
+
+  <!-- GOOGLE SEARCH CONSOLE: apna verification meta tag yahan paste karein -->
+  <!-- <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- ADSTERRA POPUNDER script yahan paste karein -->
+
+  <!-- ADSTERRA POPUNDER: apna popunder <script> yahan paste karein -->
+
   <style>
-    :root{--bg:#FAF8F2;--dot:rgba(17,17,17,.14);--sf:#fff;--sfs:#F3EFE4;--tx:#111;--mu:#52504A;--bd:#111;--am:#F5B727;--ams:#FFF1C2;--gn:#16A34A;--gnb:#DCFCE7;--dk:#141414;--dkt:#FAF8F2;--shs:2px 2px 0 #111;--shm:4px 4px 0 #111;--sha:5px 5px 0 #F5B727;--fh:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Plus Jakarta Sans',system-ui,sans-serif}
-    [data-theme="dark"]{--bg:#121210;--dot:rgba(250,248,242,.1);--sf:#1C1C19;--sfs:#262622;--tx:#FAF8F2;--mu:#C2BEB2;--bd:#F5B727;--ams:#332A10;--gn:#4ADE80;--gnb:#112A1B;--dk:#090908;--shs:2px 2px 0 #F5B727;--shm:4px 4px 0 #F5B727}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;overflow-x:hidden}
-    body{font-family:var(--fb);background:var(--bg) radial-gradient(var(--dot) 1.25px,transparent 1.25px) 0 0/20px 20px;color:var(--tx);line-height:1.5;overflow-x:hidden;padding-bottom:84px;transition:.25s}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-    .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 14px}
-    .top-strip{background:#111;color:#FAF8F2;font-size:13px;font-weight:600;padding:7px 12px;display:flex;align-items:center;justify-content:center;gap:10px;border-bottom:2px solid #111}
-    .tg-pill{display:inline-flex;align-items:center;gap:5px;background:var(--am);color:#111;padding:2px 11px;border-radius:999px;border:1.5px solid #111;font-weight:800;font-size:12px;box-shadow:2px 2px 0 rgba(255,255,255,.28)}
-    .ticker{display:flex;background:var(--am);color:#111;border-block:2px solid #111;overflow:hidden;height:36px}
-    .t-view{flex:1;overflow:hidden;display:flex;align-items:center}
-    .t-track{display:flex;width:max-content;animation:mq 28s linear infinite;font-size:13px;font-weight:700;white-space:nowrap}
-    .t-track.paused{animation-play-state:paused}
-    .t-track span{padding:0 22px}
-    @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    .t-btn{width:38px;flex-shrink:0;background:var(--am);color:#111;border-left:2px solid #111;display:grid;place-items:center;font-weight:800}
-    .h-sticky{position:sticky;top:10px;z-index:60;padding:12px 12px 0}
-    .nav{max-width:1060px;margin:0 auto;background:var(--sf);border:2px solid var(--bd);border-radius:999px;box-shadow:var(--shm);padding:7px 9px 7px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-    .brand{display:flex;align-items:center;gap:7px;flex-shrink:0}
-    .b-icon{width:34px;height:34px;border-radius:50%;background:#111;border:2px solid var(--bd);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
-    .b-icon img{width:100%;height:100%;object-fit:cover}
-    .fbars{display:flex;flex-direction:column;gap:2.5px;width:14px}
-    .fbars i{display:block;height:3.2px;border-radius:2px;background:#FAF8F2}
-    .fbars i:nth-child(1){width:14px;background:var(--am)}.fbars i:nth-child(2){width:10px}.fbars i:nth-child(3){width:6px}
-    .b-word{font-family:var(--fh);font-size:16px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-    .pro{background:var(--am);color:#111;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;border:1.5px solid #111}
-    .n-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
-    .ic-btn{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);background:var(--sf);display:grid;place-items:center;flex-shrink:0}
-    .ic-btn.am{background:var(--am);color:#111;border-color:#111}
-    .nav-tg{height:34px;padding:0 12px;border-radius:999px;background:#111;color:#FAF8F2;border:2px solid var(--bd);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-    [data-theme="dark"] .nav-tg,[data-theme="dark"] .open-btn{background:var(--am);color:#111;border-color:#111}
-    @media(max-width:390px){.b-word{font-size:14px}.nav-tg{padding:0 9px;font-size:12px}.ic-btn{width:32px;height:32px}.b-icon{width:31px;height:31px}}
-    .ad{margin:18px auto 0;max-width:728px;text-align:center}
-    .ad-lbl{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--mu);text-transform:uppercase;margin-bottom:5px}
-    .ad-box{min-height:54px;background:var(--sfs);border:1.5px dashed var(--mu);border-radius:12px;display:grid;place-items:center;padding:8px;font-size:11px;color:var(--mu);overflow:hidden}
-    .ad-box.r{max-width:320px;min-height:110px;margin:0 auto}
-    .hero{text-align:center;padding:28px 12px 18px;max-width:760px;margin:0 auto}
-    .h-badge{display:inline-block;background:var(--am);color:#111;border:2px solid #111;border-radius:999px;padding:5px 16px;font-size:12px;font-weight:800;letter-spacing:.04em;transform:rotate(-1.6deg);box-shadow:3px 3px 0 #111;margin-bottom:18px}
-    .hero h1{font-family:var(--fh);font-size:clamp(2.3rem,8.2vw,4.3rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
-    .hl{display:inline-block;background:var(--am);color:#111;padding:0 14px 4px;border-radius:22px;border:2.5px solid #111}
-    .hero p{font-size:clamp(.98rem,2.7vw,1.15rem);color:var(--mu);max-width:560px;margin:0 auto 24px;font-weight:500}
-    .h-ctas{display:flex;flex-direction:column;align-items:center;gap:12px}
-    .btn-dk,.btn-am{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-weight:800;transition:transform .15s}
-    .btn-dk{background:#111;color:#FAF8F2;border:2px solid var(--bd);padding:13px 28px;font-size:15px;box-shadow:var(--sha)}
-    .btn-am{background:var(--am);color:#111;border:2px solid #111;padding:10px 22px;font-size:14px;box-shadow:3px 3px 0 #111}
-    .btn-dk:active,.btn-am:active{transform:translate(2px,2px)}
-    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px auto}
-    @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
-    .stat{background:var(--dk);color:var(--dkt);border:2px solid var(--bd);border-radius:16px;padding:18px 14px;text-align:center;box-shadow:var(--sha)}
-    .stat b{display:block;font-family:var(--fh);font-size:28px;font-weight:800;color:var(--am);line-height:1.1}
-    .stat span{font-size:12px;font-weight:600;opacity:.85}
-    .sec-h{margin:42px 0 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-    .sec-h h2{font-family:var(--fh);font-size:clamp(1.5rem,4.5vw,2.05rem);font-weight:800;letter-spacing:-.02em}
-    .pill{background:var(--am);color:#111;border:2px solid #111;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:800;box-shadow:2px 2px 0 #111}
-    .controls{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
-    .sbox{position:relative}
-    .sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu)}
-    .sinp{width:100%;padding:12px 16px 12px 42px;border-radius:999px;border:2px solid var(--bd);background:var(--sf);color:var(--tx);font-size:14px;font-weight:600;box-shadow:var(--shs);outline:none}
-    .chips{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{flex-shrink:0;padding:7px 14px;border-radius:999px;border:2px solid var(--bd);background:var(--sf);font-size:13px;font-weight:700}
-    .chip.active{background:var(--am);color:#111;border-color:#111;box-shadow:2px 2px 0 #111}
-    .grid,.tracks,.quotes,.steps{display:grid;gap:12px;grid-template-columns:1fr}
-    @media(min-width:560px){.grid,.tracks{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:720px){.quotes,.steps{grid-template-columns:repeat(3,1fr)}}
-    @media(min-width:900px){.grid,.tracks{grid-template-columns:repeat(3,1fr)}}
-    .card,.t-card,.s-card{background:var(--sf);border:2px solid var(--bd);border-radius:20px;padding:16px;box-shadow:var(--shm);display:flex;flex-direction:column;gap:10px}
-    .p-top{display:flex;align-items:center;gap:12px}
-    .p-logo{width:56px;height:56px;border-radius:14px;border:2px solid #111;background:#fff;display:grid;place-items:center;flex-shrink:0;overflow:hidden;padding:3px}
-    .p-logo.dk{background:#101A36}
-    .p-logo img{width:100%;height:100%;object-fit:contain}
-    .mono{width:100%;height:100%;border-radius:9px;color:#fff;font-family:var(--fh);font-weight:800;font-size:19px;display:grid;place-items:center}
-    .p-info{flex:1;min-width:0}
-    .p-name{font-family:var(--fh);font-size:18px;font-weight:800;line-height:1.15;display:inline}
-    .new-b,.free-b{background:var(--gnb);color:var(--gn);border:1.5px solid var(--gn);border-radius:999px;padding:1px 7px;font-size:10px;font-weight:800;white-space:nowrap}
-    .p-cat{font-size:12px;font-weight:600;color:var(--mu);margin-top:2px}
-    .m-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd);background:var(--sfs);display:grid;place-items:center;font-size:14px}
-    .m-btn.pin{background:var(--am);color:#111;border-color:#111}
-    .p-desc,.t-card p,.s-card p{font-size:13px;color:var(--mu);flex:1}
-    .open-btn{width:100%;padding:10px;border-radius:999px;background:#111;color:#FAF8F2;border:2px solid var(--bd);font-weight:800;font-size:13.5px}
-    .open-btn.ok{background:var(--gn);color:#fff;border-color:#111}
-    .empty{grid-column:1/-1;text-align:center;padding:34px 16px;background:var(--sf);border:2px dashed var(--mu);border-radius:20px;font-weight:600;color:var(--mu)}
-    .t-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .t-card h3,.s-card h3{font-family:var(--fh);font-size:17px;font-weight:800}
-    .q-card{background:var(--ams);border:2px solid var(--bd);border-radius:16px;padding:18px;box-shadow:var(--shs)}
-    .q-card p{font-family:var(--fh);font-size:16px;font-weight:700;margin-bottom:8px}
-    .q-card span{font-size:12px;font-weight:700;color:var(--mu)}
-    .s-num{width:34px;height:34px;border-radius:50%;background:var(--am);color:#111;border:2px solid #111;display:grid;place-items:center;font-family:var(--fh);font-weight:800}
-    .faq{display:flex;flex-direction:column;gap:10px}
-    .faq-i{background:var(--sf);border:2px solid var(--bd);border-radius:16px;box-shadow:var(--shs);overflow:hidden}
-    .faq-q{width:100%;text-align:left;padding:14px 16px;font-family:var(--fh);font-size:15.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .faq-a{display:none;padding:0 16px 14px;font-size:13.5px;color:var(--mu)}
-    .faq-i.open .faq-a{display:block}.faq-i.open .fi{transform:rotate(45deg)}
-    .fi{font-size:20px;font-weight:800;transition:.2s}
-    .cta{margin:42px 0 24px;background:var(--dk);color:var(--dkt);border:2px solid var(--bd);border-radius:22px;padding:28px 20px;text-align:center;box-shadow:var(--sha)}
-    .cta h2{font-family:var(--fh);font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:800;margin-bottom:8px}
-    .cta p{opacity:.85;font-size:14px;max-width:500px;margin:0 auto 18px}
-    .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-    .btn-ol{display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;border:2px solid #FAF8F2;color:#FAF8F2;font-weight:700;font-size:14px}
-    footer{border-top:2px solid var(--bd);padding:22px 0 18px;margin-top:24px;text-align:center}
-    .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
-    .f-links button{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--bd);background:var(--sf)}
-    .f-copy{font-size:12px;color:var(--mu);font-weight:600}
-    .to-top{position:fixed;left:14px;bottom:72px;width:42px;height:42px;border-radius:50%;background:var(--am);color:#111;border:2px solid #111;box-shadow:3px 3px 0 #111;display:none;place-items:center;font-size:18px;font-weight:900;z-index:75}
-    .to-top.show{display:grid}
-    .sticky-ad{position:fixed;inset:auto 0 0;z-index:70;background:var(--sf);border-top:2px solid var(--bd);min-height:58px;display:flex;align-items:center;justify-content:center;padding:4px 34px 4px 10px;font-size:11px;color:var(--mu)}
-    .st-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--sfs);border:1.5px solid var(--bd);display:grid;place-items:center;font-weight:800}
-    .m-bg{position:fixed;inset:0;background:rgba(17,17,17,.65);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
-    .m-bg.open,.d-bg.open{display:flex}
-    .modal{width:100%;max-width:440px;max-height:86vh;overflow-y:auto;background:var(--sf);color:var(--tx);border:2.5px solid var(--bd);border-radius:26px;box-shadow:var(--sha);padding:24px 22px;position:relative}
-    .m-x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--am);color:#111;border:2px solid #111;display:grid;place-items:center;font-weight:900;font-size:16px}
-    .modal h2{font-family:var(--fh);font-size:24px;font-weight:800;padding-right:40px;margin-bottom:12px}
-    .modal p{font-size:14.5px;color:var(--mu);line-height:1.62;margin-bottom:12px}
-    .tpl{background:var(--sfs);border:1.5px solid var(--bd);border-radius:12px;padding:12px;font-size:13px;margin-bottom:10px}
-    .d-bg{position:fixed;inset:0;background:rgba(17,17,17,.58);backdrop-filter:blur(4px);z-index:110;display:none;justify-content:flex-end}
-    .drawer{width:100%;max-width:390px;height:100%;background:var(--sf);border-left:2.5px solid var(--bd);padding:20px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
-    .d-head{display:flex;align-items:center;justify-content:space-between}
-    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-    .tab{padding:8px 6px;border-radius:999px;border:2px solid var(--bd);font-size:12.5px;font-weight:800;background:var(--sfs)}
-    .tab.active{background:var(--am);color:#111;border-color:#111}
-    .panel{display:none;flex-direction:column;gap:14px}.panel.active{display:flex}
-    .t-disp{font-family:var(--fh);font-size:56px;font-weight:800;text-align:center;background:var(--dk);color:var(--am);border:2px solid var(--bd);border-radius:20px;padding:22px 10px}
-    .row-c{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-    .t-in{flex:1;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px;font-weight:600}
-    .bar-w{height:10px;background:var(--sfs);border:1.5px solid var(--bd);border-radius:999px;overflow:hidden}
-    .bar-f{height:100%;width:0%;background:var(--gn);transition:.25s}
-    .todos{display:flex;flex-direction:column;gap:8px;list-style:none}
-    .todo{display:flex;align-items:center;gap:10px;background:var(--sfs);border:1.5px solid var(--bd);border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:600}
-    .todo.done span{text-decoration:line-through;opacity:.6}
-    .todo input{width:17px;height:17px;accent-color:#16A34A}
-    .calc-r{background:var(--ams);border:2px solid var(--bd);border-radius:16px;padding:16px;text-align:center}
-    .calc-p{font-family:var(--fh);font-size:40px;font-weight:800}
-    .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#111;color:#FAF8F2;border:2px solid var(--am);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:150;white-space:nowrap}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  </style>
-</head>
-<body>
-  <div class="top-strip">
-    <span>Made by MR</span><span style="opacity:.45">|</span>
-    <a class="tg-pill" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
-  </div>
-  <div class="ticker">
-    <div class="t-view"><div class="t-track" id="tickerTrack">
-      <span>• 4 New Platforms Added: Careerwill, Unacademy Offline, Master Sahab &amp; Exampur</span><span>• Built-in Study Tools: Focus Timer, To-Do List &amp; Marks Calculator</span><span>• Join Official Telegram (t.me/Freebatchpro) for Live Backup Links</span><span>• 100% Free — Zero Sign-Up Needed</span>
-      <span>• 4 New Platforms Added: Careerwill, Unacademy Offline, Master Sahab &amp; Exampur</span><span>• Built-in Study Tools: Focus Timer, To-Do List &amp; Marks Calculator</span><span>• Join Official Telegram (t.me/Freebatchpro) for Live Backup Links</span><span>• 100% Free — Zero Sign-Up Needed</span>
-    </div></div>
-    <button class="t-btn" id="tickerBtn" aria-label="Pause or play ticker">II</button>
-  </div>
-  <div class="h-sticky"><header class="nav">
-    <a href="#top" class="brand"><div class="b-icon"><!-- <img src="freebatchpro-logo.png" alt="FreeBatchPro" /> --><div class="fbars"><i></i><i></i><i></i></div></div><span class="b-word">FreeBatch <span class="pro">Pro</span></span></a>
-    <div class="n-act">
-      <button class="ic-btn am" id="toolsBtn" aria-label="Study Tools" title="Study Tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
-      <button class="ic-btn" id="themeBtn" aria-label="Toggle theme"><svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-      <a class="nav-tg" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
-    </div>
-  </header></div>
-
-  <main id="top" class="wrap">
-    <div class="ad"><div class="ad-lbl">Advertisement</div><div class="ad-box" id="ad-top"><!-- ADSTERRA TOP BANNER --><span>Top Banner Ad Space</span></div></div>
-    <section class="hero">
-      <div class="h-badge">INDIA'S FREE LEARNING HUB</div>
-      <h1>Stop paying<br/>for <span class="hl">courses.</span></h1>
-      <p>Study links, batch updates, and daily focus tools across 11+ platforms — organized in one clean place. No sign-up required.</p>
-      <div class="h-ctas">
-        <a href="#platforms" class="btn-dk">Choose Platform ↓</a>
-        <a href="#offers" id="heroOffer" class="btn-am" target="_blank" rel="noopener noreferrer">See more popular offers ↗</a>
-      </div>
-    </section>
-    <section class="stats">
-      <div class="stat"><b>11+</b><span>Platforms Listed</span></div>
-      <div class="stat"><b>₹0</b><span>Cost Forever</span></div>
-      <div class="stat"><b>24/7</b><span>Always Live</span></div>
-      <div class="stat"><b>0</b><span>Sign-Up Needed</span></div>
-    </section>
-    <section id="platforms">
-      <div class="sec-h"><h2>Choose your platform</h2><span class="pill">11+ PLATFORMS</span></div>
-      <div class="controls">
-        <div class="sbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="search" class="sinp" placeholder="Search PW, Allen, Careerwill, Exampur..." /></div>
-        <div class="chips" id="chips">
-          <button class="chip active" data-f="All">All</button><button class="chip" data-f="Saved">Saved ★</button><button class="chip" data-f="Boards & Foundation">Boards &amp; Foundation</button><button class="chip" data-f="Class 9–12">Class 9–12</button><button class="chip" data-f="JEE / NEET">JEE / NEET</button><button class="chip" data-f="Govt Exams">Govt Exams</button>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
-    </section>
-    <div class="ad"><div class="ad-lbl">Advertisement</div><div class="ad-box" id="ad-native"><!-- ADSTERRA NATIVE BANNER --><span>Native Banner Ad Space</span></div></div>
-    <section id="batches">
-      <div class="sec-h"><h2>Featured Tracks</h2><span class="pill">ORGANIZED BY MR</span></div>
-      <div class="tracks">
-        <div class="t-card"><div class="t-top"><h3>Boards Foundation</h3><span class="free-b">• FREE</span></div><p>Structured Class 9th &amp; 10th board preparation links and notes.</p></div>
-        <div class="t-card"><div class="t-top"><h3>JEE / NEET Complete Prep</h3><span class="free-b">• FREE</span></div><p>Full PCM &amp; PCB study resources from top coaching platforms.</p></div>
-        <div class="t-card"><div class="t-top"><h3>Classroom &amp; Test Series</h3><span class="free-b">• FREE</span></div><p>Regular revision schedules, practice sheets &amp; mock test links.</p></div>
-        <div class="t-card"><div class="t-top"><h3>SSC &amp; State Govt Exams</h3><span class="free-b">• FREE</span></div><p>CGL, CHSL, Police &amp; state-level competitive exam resources.</p></div>
-        <div class="t-card"><div class="t-top"><h3>SSC, Railway &amp; Defence</h3><span class="free-b">• FREE</span></div><p>Dedicated RRB, NTPC, Group-D &amp; Defence batch updates.</p></div>
-        <div class="t-card"><div class="t-top"><h3>Offline Centre Resources</h3><span class="free-b">• FREE</span></div><p>Organized classroom modules and offline centre batch support.</p></div>
-      </div>
-    </section>
-    <section id="mindset"><div class="sec-h"><h2>Recode your mindset</h2></div><div class="quotes">
-      <div class="q-card"><p>"Consistency beats intensity. Show up for 2 focused hours daily."</p><span>— Daily Focus</span></div>
-      <div class="q-card"><p>"Stop collecting 50 playlists. Pick one track and finish it cleanly."</p><span>— Smart Study</span></div>
-      <div class="q-card"><p>"Every question you solve today removes fear on exam day."</p><span>— Exam Prep</span></div>
-    </div></section>
-    <section id="how"><div class="sec-h"><h2>How it works</h2></div><div class="steps">
-      <div class="s-card"><div class="s-num">1</div><h3>Choose your platform</h3><p>Search or filter from 11+ exam platforms and pin favorites to the top.</p></div>
-      <div class="s-card"><div class="s-num">2</div><h3>Open organized links</h3><p>Tap once to unlock &amp; open study resources cleanly without sign-up.</p></div>
-      <div class="s-card"><div class="s-num">3</div><h3>Stay focused &amp; updated</h3><p>Use Pomodoro timer, to-do list and join Telegram for live backups.</p></div>
-    </div></section>
-    <div class="ad"><div class="ad-lbl">Advertisement</div><div class="ad-box r" id="ad-rect"><!-- ADSTERRA 300x250 --><span>300×250 Ad Space</span></div></div>
-    <section id="faq"><div class="sec-h"><h2>Frequently asked</h2></div><div class="faq">
-      <div class="faq-i"><button class="faq-q">Is FreeBatchPro completely free to use?<span class="fi">+</span></button><div class="faq-a">Yes. FreeBatchPro is organized for students with zero subscription fee and no sign-up required.</div></div>
-      <div class="faq-i"><button class="faq-q">What if a batch link stops working?<span class="fi">+</span></button><div class="faq-a">Tap "Report / Request" in the footer to copy a quick message and send it on our official Telegram channel for a backup link.</div></div>
-      <div class="faq-i"><button class="faq-q">How do I save my favorite platforms?<span class="fi">+</span></button><div class="faq-a">Tap the star (★) icon on any platform card to pin it to the top and under "Saved ★".</div></div>
-      <div class="faq-i"><button class="faq-q">Where are the Pomodoro timer and To-Do list?<span class="fi">+</span></button><div class="faq-a">Tap the amber wrench icon in the top header anytime to open Study Tools.</div></div>
-      <div class="faq-i"><button class="faq-q">How do I install FreeBatchPro like an app?<span class="fi">+</span></button><div class="faq-a">In Chrome tap menu (⋮) → "Add to Home screen" or "Install app".</div></div>
-    </div></section>
-    <section class="cta">
-      <h2>Never miss a batch update.</h2>
-      <p>Join our official Telegram channel for instant alerts, new batch drops, and live backup links whenever domains change.</p>
-      <div class="cta-row"><a href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer" class="btn-am">Join Telegram Channel ↗</a><button class="btn-ol" id="shareBtn">Share FreeBatchPro</button></div>
-    </section>
-    <footer>
-      <div class="f-links"><button data-modal="reportModal">Report / Request</button><button data-modal="installModal">Install App</button><button data-modal="aboutModal">About</button><button data-modal="disclaimerModal">Disclaimer</button><button data-modal="privacyModal">Privacy Policy</button></div>
-      <div class="f-copy">© 2026 FreeBatchPro — Organized &amp; managed by MR.</div>
-    </footer>
-  </main>
-
-  <button class="to-top" id="toTop" aria-label="Scroll to top">↑</button>
-  <div class="sticky-ad" id="stickyAd"><!-- ADSTERRA STICKY 320x50 --><span>Sticky Banner Ad Space</span><button class="st-x" id="closeSticky" aria-label="Close ad">×</button></div>
-
-  <div class="m-bg" id="noticeModal"><div class="modal"><button class="m-x" data-close>×</button><span class="pill" style="display:inline-block;margin-bottom:10px">Official Channel • Live Backup Links</span><h2>Frequent strikes &amp; domain blocks</h2><p>Links can occasionally go down due to blocks or updates. Stay connected with our official Telegram channel for backup links and fresh batches.</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><a href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer" class="btn-am" style="width:100%">Join Official Telegram ↗</a><button class="btn-dk" data-close style="width:100%;box-shadow:none">Continue to FreeBatchPro</button></div></div></div>
-  <div class="m-bg" id="aboutModal"><div class="modal"><button class="m-x" data-close>×</button><h2>About</h2><p>FreeBatchPro is a free learning platform built and organised by MR for students in India. We personally organise batch updates, study links, and daily resources for Boards, Foundation, JEE, NEET and Government Exams in one clean place — along with built-in study tools: a focus timer, a daily to-do list and a marks calculator. No sign-up is needed.</p></div></div>
-  <div class="m-bg" id="disclaimerModal"><div class="modal"><button class="m-x" data-close>×</button><h2>Disclaimer</h2><p>FreeBatchPro is an independent free learning platform organised and managed by us for students, along with built-in study tools. We do not host any copyrighted videos or files on our own servers. All external links, platform names and logos belong to their respective owners, and links can change or go offline at any time.</p></div></div>
-  <div class="m-bg" id="privacyModal"><div class="modal"><button class="m-x" data-close>×</button><h2>Privacy Policy</h2><p>FreeBatchPro does not require login or personal data upload. Your theme, pinned platforms, and to-do list stay strictly inside your browser (localStorage). Third-party ad networks may use standard cookies per their own policies.</p></div></div>
-  <div class="m-bg" id="reportModal"><div class="modal"><button class="m-x" data-close>×</button><h2>Report / Request</h2><p>Copy a message below and send it on our official Telegram channel:</p><div class="tpl"><strong>Broken Link:</strong><br/><span id="tpl1">Hi MR, the link for [Platform Name] on FreeBatchPro is not opening. Please update backup link.</span><div style="margin-top:8px"><button class="pill" onclick="copyEl('tpl1')">Copy</button></div></div><div class="tpl"><strong>New Batch Request:</strong><br/><span id="tpl2">Hi MR, please add [Batch / Exam Name] from [Platform] on FreeBatchPro.</span><div style="margin-top:8px"><button class="pill" onclick="copyEl('tpl2')">Copy</button></div></div><a href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer" class="btn-am" style="width:100%">Open Telegram Channel ↗</a></div></div>
-  <div class="m-bg" id="installModal"><div class="modal"><button class="m-x" data-close>×</button><h2>Install App</h2><p><strong>Android Chrome:</strong> Tap menu (<strong>⋮</strong>) → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</p><p><strong>iPhone Safari:</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</p></div></div>
-
-  <div class="d-bg" id="drawer"><div class="drawer" role="dialog" aria-label="Study Tools">
-    <div class="d-head"><h2 style="font-family:var(--fh);font-size:21px;font-weight:800">Study Tools</h2><button class="ic-btn am" id="closeDrawer" aria-label="Close">×</button></div>
-    <div class="tabs"><button class="tab active" data-t="pomodoro">Timer</button><button class="tab" data-t="todo">To-Do</button><button class="tab" data-t="marks">Marks %</button></div>
-    <div class="panel active" id="p-pomodoro">
-      <div class="row-c"><button class="chip active" data-m="25">25m Focus</button><button class="chip" data-m="50">50m Deep</button><button class="chip" data-m="5">5m Break</button></div>
-      <div class="t-disp" id="tDisp">25:00</div>
-      <div class="row-c"><button class="btn-am" id="tStart">Start</button><button class="btn-dk" id="tReset" style="box-shadow:none;padding:10px 20px">Reset</button></div>
-    </div>
-    <div class="panel" id="p-todo">
-      <form style="display:flex;gap:8px" id="todoForm"><input type="text" class="t-in" id="todoIn" placeholder="Add today's study task..." required /><button type="submit" class="btn-am" style="padding:10px 14px">Add</button></form>
-      <div style="font-size:12px;font-weight:700;color:var(--mu)" id="todoStats">0 / 0 completed</div>
-      <div class="bar-w"><div class="bar-f" id="todoBar"></div></div>
-      <ul class="todos" id="todoList"></ul>
-    </div>
-    <div class="panel" id="p-marks">
-      <label style="font-size:13px;font-weight:700">Marks Obtained<input type="number" id="obt" class="t-in" style="width:100%;margin-top:4px" placeholder="e.g. 432" min="0" step="any" /></label>
-      <label style="font-size:13px;font-weight:700">Total Marks<input type="number" id="tot" class="t-in" style="width:100%;margin-top:4px" placeholder="e.g. 500" min="1" step="any" /></label>
-      <div class="calc-r"><div class="calc-p" id="pct">0%</div><div style="font-size:13px;font-weight:700;color:var(--mu)" id="note">Enter marks above</div></div>
-    </div>
-  </div></div>
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const SMARTLINK_URL = ""; // Apna Adsterra Smartlink yahan daalein (khaali = direct link)
-    const PLATFORMS = [
-      {id:"pw",name:"PW",short:"PW",c:"#111",cats:["JEE / NEET","Class 9–12","Boards & Foundation"],desc:"JEE, NEET, Class 9–12 & Foundation study resources.",logo:"",url:"",isNew:false},
-      {id:"nexttoppers",name:"Next Toppers",short:"NT",c:"#0D9488",cats:["Class 9–12","Boards & Foundation"],desc:"Focused board exam & foundation batches.",logo:"",url:"",isNew:false},
-      {id:"adda247",name:"Adda247",short:"A24",c:"#DC2626",cats:["Govt Exams"],desc:"Banking, SSC & state competitive exam prep.",logo:"",url:"",isNew:false},
-      {id:"selectionway",name:"Selection Way",short:"SW",c:"#0284C7",cats:["Govt Exams"],desc:"New way of learning for Govt & SSC exams.",logo:"",url:"",isNew:false},
-      {id:"allen",name:"Allen",short:"AL",c:"#16A34A",cats:["JEE / NEET","Class 9–12"],desc:"JEE, NEET & classroom module resources.",logo:"",url:"",isNew:false},
-      {id:"missionjeet",name:"Mission Jeet",short:"MJ",c:"#EA580C",cats:["Class 9–12","Boards & Foundation"],desc:"Structured school boards & foundation prep.",logo:"",url:"",isNew:false},
-      {id:"vibrant",name:"Vibrant Academy",short:"VA",c:"#B91C1C",cats:["JEE / NEET"],desc:"Dedicated JEE Advanced & Main coaching tracks.",logo:"",url:"",isNew:false},
-      {id:"careerwill",name:"Careerwill",short:"CW",c:"#1D4ED8",cats:["Govt Exams"],desc:"Popular SSC, Railway & competitive exam batches.",logo:"",url:"",isNew:true},
-      {id:"unacademy",name:"Unacademy Offline",short:"UO",c:"#059669",cats:["JEE / NEET"],desc:"Offline centre modules & test series updates.",logo:"",url:"",isNew:true},
-      {id:"mastersahab",name:"Master Sahab",short:"MS",c:"#0F3D91",cats:["Class 9–12","Boards & Foundation"],desc:"Clear Class 9–12 Boards & revision batches.",logo:"",url:"",isNew:true},
-      {id:"exampur",name:"Exampur",short:"EX",c:"#101A36",dk:1,cats:["Govt Exams"],desc:"Police, Railway, SSC & state govt exam prep.",logo:"",url:"",isNew:true}
-    ];
-    const $=id=>document.getElementById(id),lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},ssG=k=>{try{return sessionStorage.getItem(k)}catch{return null}},ssS=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
-    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    let tt;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2300)};
-    const copyStr=txt=>{if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast("Copied!")).catch(()=>fbCopy(txt));else fbCopy(txt)};
-    const fbCopy=txt=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copied!")}catch{toast("Copy manually")}a.remove()};
-    window.copyEl=id=>copyStr($(id).innerText);
-    $("heroOffer").href=SMARTLINK_URL||"https://t.me/Freebatchpro";
-    const setTheme=t=>{document.documentElement.setAttribute("data-theme",t);lsS("fbp_theme",t);$("themeIcon").innerHTML=t==="dark"?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'};
-    setTheme(lsG("fbp_theme","light"));
-    $("themeBtn").onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
-    $("tickerBtn").onclick=()=>{$("tickerBtn").textContent=$("tickerTrack").classList.toggle("paused")?"▶":"II"};
-    let filter="All",pins=lsG("fbp_pins",[]),unlocked=new Set();
-    function render(){
-      const q=$("search").value.trim().toLowerCase();
-      let list=PLATFORMS.filter(p=>(!q||p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cats.some(c=>c.toLowerCase().includes(q)))&&(filter==="All"||(filter==="Saved"?pins.includes(p.id):p.cats.includes(filter))));
-      list.sort((a,b)=>(pins.includes(b.id)?1:0)-(pins.includes(a.id)?1:0));
-      $("grid").innerHTML=list.length?list.map(p=>{
-        const pin=pins.includes(p.id),ok=unlocked.has(p.id);
-        return `<article class="card"><div class="p-top"><div class="p-logo ${p.dk?"dk":""}">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"/>`:""}<div class="mono" style="background:${esc(p.c)};display:${p.logo?"none":"grid"}">${esc(p.short)}</div></div><div class="p-info"><div><h3 class="p-name">${esc(p.name)}</h3>${p.isNew?' <span class="new-b">NEW</span>':""}</div><div class="p-cat">${esc(p.cats[0])}</div></div><div style="display:flex;gap:6px"><button class="m-btn ${pin?"pin":""}" onclick="togglePin('${p.id}')" aria-label="Pin">${pin?"★":"☆"}</button><button class="m-btn" onclick="shareSite('${esc(p.name)}')" aria-label="Share">↗</button></div></div><p class="p-desc">${esc(p.desc)}</p><button class="open-btn ${ok?"ok":""}" onclick="openPlat('${p.id}')">${SMARTLINK_URL&&!ok?"Unlock Link (1/2) →":"Open Batches →"}</button></article>`;
-      }).join(""):'<div class="empty">No matching platform found. Try another search or tap "All".</div>';
+    :root {
+      --bg: #FAF8F2;
+      --dot: rgba(17, 17, 17, 0.13);
+      --surface: #FFFDF7;
+      --surface-soft: #FFF4CC;
+      --surface-alt: #F4EFE0;
+      --text: #111111;
+      --muted: #52504A;
+      --border: #111111;
+      --amber: #F5B727;
+      --amber-soft: #FFF1C2;
+      --amber-deep: #D99B0C;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --dark-card: #161512;
+      --dark-text: #FAF8F2;
+      --shadow-sm: 2px 2px 0 #111111;
+      --shadow-md: 4px 4px 0 #F5B727;
+      --shadow-blk: 3px 3px 0 #111111;
+      --shadow-amber: 5px 5px 0 #F5B727;
+      --font-head: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-    window.togglePin=id=>{pins=pins.includes(id)?pins.filter(x=>x!==id):[...pins,id];lsS("fbp_pins",pins);toast(pins.includes(id)?"Pinned ★":"Removed");render()};
-    window.openPlat=id=>{const p=PLATFORMS.find(x=>x.id===id);if(!p)return;if(SMARTLINK_URL&&!unlocked.has(id)){window.open(SMARTLINK_URL,"_blank","noopener,noreferrer");unlocked.add(id);render();toast("Unlocked! Tap again for "+p.name);return}if(p.url)window.open(p.url,"_blank","noopener,noreferrer");else toast(p.name+" link index.html mein daalein!")};
-    window.shareSite=name=>{const url=location.href,text=name?`Check ${name} on FreeBatchPro!`:"Stop paying for courses — FreeBatchPro by MR";if(navigator.share)navigator.share({title:"FreeBatchPro",text,url}).catch(()=>{});else copyStr(url)};
-    $("shareBtn").onclick=()=>shareSite("");
-    $("search").oninput=render;
-    document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll("#chips .chip").forEach(c=>c.classList.remove("active"));b.classList.add("active");filter=b.dataset.f;render()});
-    render();
-    document.querySelectorAll(".faq-q").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
-    const closeM=()=>{document.querySelectorAll(".m-bg.open").forEach(m=>{if(m.id==="noticeModal")ssS("fbp_ns","1");m.classList.remove("open")})};
-    document.querySelectorAll("[data-modal]").forEach(b=>b.onclick=()=>$(b.dataset.modal).classList.add("open"));
-    document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeM);
-    document.querySelectorAll(".m-bg").forEach(bg=>bg.onclick=e=>{if(e.target===bg)closeM()});
-    if(!ssG("fbp_ns"))setTimeout(()=>$("noticeModal").classList.add("open"),700);
-    $("closeSticky").onclick=()=>{$("stickyAd").style.display="none";document.body.style.paddingBottom="24px"};
-    addEventListener("scroll",()=>$("toTop").classList.toggle("show",scrollY>380));
-    $("toTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
-    $("toolsBtn").onclick=()=>$("drawer").classList.add("open");
-    $("closeDrawer").onclick=()=>$("drawer").classList.remove("open");
-    $("drawer").onclick=e=>{if(e.target===$("drawer"))$("drawer").classList.remove("open")};
-    document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));t.classList.add("active");$("p-"+t.dataset.t).classList.add("active")});
-    let tMins=25,rem=1500,tid=null;
-    const updT=()=>{$("tDisp").textContent=`${String(Math.floor(rem/60)).padStart(2,"0")}:${String(rem%60).padStart(2,"0")}`};
-    document.querySelectorAll("#p-pomodoro .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll("#p-pomodoro .chip").forEach(c=>c.classList.remove("active"));b.classList.add("active");clearInterval(tid);tid=null;$("tStart").textContent="Start";tMins=+b.dataset.m;rem=tMins*60;updT()});
-    $("tStart").onclick=()=>{if(tid){clearInterval(tid);tid=null;$("tStart").textContent="Resume";return}$("tStart").textContent="Pause";tid=setInterval(()=>{rem--;if(rem<=0){clearInterval(tid);tid=null;rem=0;$("tStart").textContent="Start";try{const ctx=new(AudioContext||webkitAudioContext)(),o=ctx.createOscillator();o.frequency.value=660;o.connect(ctx.destination);o.start();setTimeout(()=>{o.stop();ctx.close()},320)}catch{}toast("Session complete!")}updT()},1000)};
-    $("tReset").onclick=()=>{clearInterval(tid);tid=null;rem=tMins*60;$("tStart").textContent="Start";updT()};
-    let todos=lsG("fbp_todos",[]);
-    const rTodos=()=>{const d=todos.filter(x=>x.done).length;$("todoStats").textContent=`${d} / ${todos.length} completed`;$("todoBar").style.width=todos.length?Math.round(d/todos.length*100)+"%":"0%";$("todoList").innerHTML=todos.map((t,i)=>`<li class="todo ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="tTodo(${i})"/><span>${esc(t.text)}</span><button style="margin-left:auto;font-weight:900;padding:0 6px;color:var(--mu)" onclick="dTodo(${i})">×</button></li>`).join("")};
-    window.tTodo=i=>{todos[i].done=!todos[i].done;lsS("fbp_todos",todos);rTodos()};
-    window.dTodo=i=>{todos.splice(i,1);lsS("fbp_todos",todos);rTodos()};
-    $("todoForm").onsubmit=e=>{e.preventDefault();const v=$("todoIn").value.trim();if(!v)return;todos.push({text:v,done:false});lsS("fbp_todos",todos);$("todoIn").value="";rTodos()};
-    rTodos();
-    const calc=()=>{const o=parseFloat($("obt").value),t=parseFloat($("tot").value);if(isNaN(o)||isNaN(t)||t<=0||o<0){$("pct").textContent="0%";$("note").textContent="Enter valid marks above";return}const p=o/t*100;$("pct").textContent=p.toFixed(2).replace(/\.00$/,"")+"%";$("note").textContent=p>=90?"Outstanding!":p>=75?"Distinction":p>=60?"First Division":p>=45?"Second Division":p>=33?"Passed — keep pushing!":"Needs more practice"};
-    $("obt").oninput=calc;$("tot").oninput=calc;
-  </script>
-</body>
-</html>
+
+    [data-theme="dark"] {
+      --bg: #12120F;
+      --dot: rgba(245, 183, 39, 0.12);
+      --surface: #1C1B17;
+      --surface-soft: #2B2616;
+      --surface-alt: #24221C;
+      --text: #FAF8F2;
+      --muted: #CFCAC0;
+      --border: #F5B727;
+      --amber: #F5B727;
+      --amber-soft: #2E2712;
+      --green: #4ADE80;
+      --green-bg: #112A1B;
+      --dark-card: #0F0E0C;
+      --dark-text: #FAF8F2;
+      --shadow-sm: 2px 2px 0 rgba(245, 183, 39, 0.45);
+      --shadow-md: 4px 4px 0 rgba(245, 183, 39, 0.35);
+      --shadow-blk: 3px 3px 0 rgba(245, 183, 39, 0.4);
+      --shadow-amber: 5px 5px 0 rgba(245, 183, 39, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg) radial-gradient(var(--dot) 1.25px, transparent 1.25px) 0 0 / 20px 20px;
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+    .hidden { display: none !important; }
+
+    /* Top Strip */
+    .top-strip {
+      background: #111111;
+      color: #FAF8F2;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 2px solid #111111;
+    }
+    .top-tg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--amber);
+      color: #111111;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.12s ease;
+    }
+    .top-tg-pill:active { transform: translate(1px, 1px); }
+
+    /* Notice Ticker */
+    .ticker-wrap {
+      display: flex;
+      align-items: stretch;
+      background: var(--amber);
+      color: #111111;
+      border-block: 2px solid #111111;
+      overflow: hidden;
+      height: 36px;
+    }
+    .ticker-viewport { flex: 1; overflow: hidden; display: flex; align-items: center; }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ticker-track.paused { animation-play-state: paused; }
+    .ticker-item { padding: 0 22px; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-btn {
+      width: 38px;
+      flex-shrink: 0;
+      background: var(--amber);
+      color: #111111;
+      border-left: 2px solid #111111;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    /* Sticky Floating Header */
+    .header-sticky { position: sticky; top: 10px; z-index: 60; padding: 12px 12px 0; }
+    .nav-pill {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      padding: 7px 9px 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 7px; flex-shrink: 0; min-width: 0; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #111111;
+      border: 2px solid var(--amber);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .f-bars { display: flex; flex-direction: column; gap: 2.5px; width: 14px; }
+    .f-bars span { display: block; height: 3.2px; border-radius: 2px; background: #FAF8F2; }
+    .f-bars span:nth-child(1) { width: 14px; background: var(--amber); }
+    .f-bars span:nth-child(2) { width: 10px; }
+    .f-bars span:nth-child(3) { width: 6px; }
+    .brand-word {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .pro-pill {
+      background: var(--amber);
+      color: #111111;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+    .icon-btn.amber { background: var(--amber); color: #111111; border-color: #111111; }
+    .icon-btn:active { transform: scale(0.93); }
+    .nav-tg {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #111111;
+      color: var(--amber);
+      border: 2px solid #111111;
+      box-shadow: 2px 2px 0 var(--amber);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .nav-tg { background: var(--amber); color: #111111; border-color: #111111; box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.25); }
+    @media (max-width: 390px) {
+      .brand-word { font-size: 14px; }
+      .nav-tg { padding: 0 9px; font-size: 12px; }
+      .icon-btn { width: 32px; height: 32px; }
+      .brand-icon { width: 31px; height: 31px; }
+    }
+
+    /* Ad Slots */
+    .ad-slot { margin: 18px auto 0; max-width: 728px; text-align: center; }
+    .ad-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
+    .ad-box {
+      min-height: 54px;
+      background: var(--surface-alt);
+      border: 1.5px dashed var(--muted);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+    }
+    .ad-box.rect { max-width: 320px; min-height: 110px; margin: 0 auto; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 30px 12px 18px; max-width: 780px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--amber);
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transform: rotate(-1.5deg);
+      box-shadow: 3px 3px 0 #111111;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.3rem, 8.2vw, 4.3rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero-hl {
+      display: inline-block;
+      background: var(--amber);
+      color: #111111;
+      padding: 0 14px 4px;
+      border-radius: 22px;
+      border: 2.5px solid #111111;
+    }
+    .hero p { font-size: clamp(0.98rem, 2.7vw, 1.15rem); color: var(--muted); max-width: 560px; margin: 0 auto 24px; font-weight: 500; }
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* Shared Buttons */
+    .btn-dark, .btn-amber, .btn-outline-amber {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform 0.12s ease;
+    }
+    .btn-dark {
+      background: #111111;
+      color: var(--amber);
+      border: 2px solid #111111;
+      padding: 12px 26px;
+      font-size: 15px;
+      box-shadow: var(--shadow-amber);
+    }
+    [data-theme="dark"] .btn-dark { background: var(--amber); color: #111111; border-color: #111111; box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.25); }
+    .btn-amber {
+      background: var(--amber);
+      color: #111111;
+      border: 2px solid #111111;
+      padding: 11px 22px;
+      font-size: 14px;
+      box-shadow: var(--shadow-blk);
+    }
+    .btn-outline-amber {
+      border: 2px solid var(--amber);
+      color: var(--amber);
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+    .btn-dark:active, .btn-amber:active, .open-btn:active, .mini-btn:active { transform: translate(2px, 2px); }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px auto; }
+    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      background: var(--dark-card);
+      color: var(--dark-text);
+      border: 2.5px solid var(--amber);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-amber);
+    }
+    .stat-val { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--amber); line-height: 1.1; }
+    .stat-lbl { font-size: 12px; font-weight: 600; opacity: 0.88; margin-top: 3px; }
+
+    /* Sections */
+    .sec-head { margin: 44px 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .sec-head h2 { font-family: var(--font-head); font-size: clamp(1.5rem, 4.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
+    .pill {
+      background: var(--amber);
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 #111111;
+    }
+
+    /* Search & Filter */
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .search-box { position: relative; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--amber); }
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: none;
+      place-items: center;
+      font-weight: 800;
+    }
+    .clear-search.show { display: grid; }
+    .chips-row { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+    .chip.active { background: var(--amber); color: #111111; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
+
+    /* Responsive Grids */
+    .platforms-grid, .tracks-grid, .quotes-grid, .steps-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 560px) { .platforms-grid, .tracks-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 720px) { .quotes-grid, .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 920px) { .platforms-grid, .tracks-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Platform Cards — Balanced Yellow & Cream */
+    .plat-card, .track-card, .step-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+    .plat-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .plat-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid #111111;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 3px;
+    }
+    .plat-logo.dark-bg { background: #101A36; }
+    .plat-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .plat-mono {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .plat-info { flex: 1; min-width: 0; }
+    .plat-name-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .plat-name { font-family: var(--font-head); font-size: 17.5px; font-weight: 800; line-height: 1.15; }
+    .badge-new, .badge-free {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1.5px solid var(--green);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-player {
+      background: var(--amber-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .plat-cat { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .plat-mini-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #111111;
+      background: #FFF4CC;
+      color: #111111;
+      box-shadow: 2px 2px 0 #111111;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .mini-btn.pinned { background: var(--amber); color: #111111; }
+    [data-theme="dark"] .mini-btn { background: #2C2716; color: var(--amber); border-color: var(--amber); box-shadow: 2px 2px 0 rgba(245, 183, 39, 0.4); }
+    [data-theme="dark"] .mini-btn.pinned { background: var(--amber); color: #111111; border-color: var(--amber); }
+
+    .plat-desc, .track-card p, .step-card p { font-size: 13px; color: var(--muted); flex: 1; }
+    .open-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #111111;
+      border: 2px solid #111111;
+      box-shadow: 3px 3px 0 #111111;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+    [data-theme="dark"] .open-btn { box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.25); }
+    .open-btn.unlocked { background: var(--green); color: #FFFFFF; border-color: #111111; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 2px dashed var(--muted);
+      border-radius: 20px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Tracks, Quotes, Steps */
+    .track-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .track-card h3, .step-card h3 { font-family: var(--font-head); font-size: 17px; font-weight: 800; }
+    .quote-card { background: var(--amber-soft); border: 2px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
+    .quote-card p { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .quote-card span { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #111111;
+      border: 2px solid #111111;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-head);
+      font-weight: 800;
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      font-family: var(--font-head);
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-a { display: none; padding: 0 16px 14px; font-size: 13.5px; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { font-size: 20px; font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; }
+
+    /* CTA Banner & Footer */
+    .cta-banner {
+      margin: 44px 0 24px;
+      background: var(--dark-card);
+      color: var(--dark-text);
+      border: 2.5px solid var(--amber);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-amber);
+    }
+    .cta-banner h2 { font-family: var(--font-head); font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 800; color: var(--amber); margin-bottom: 8px; }
+    .cta-banner p { opacity: 0.88; font-size: 14px; max-width: 500px; margin: 0 auto 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    footer { border-top: 2px solid var(--border); padding: 22px
