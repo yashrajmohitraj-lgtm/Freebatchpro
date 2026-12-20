@@ -9,563 +9,114 @@
   <meta property="og:title" content="FreeBatchPro — Stop paying for courses." />
   <meta property="og:description" content="Batch updates, study links, lectures & focus tools organized by MR. No sign-up needed." />
   <meta property="og:type" content="website" />
-
-  <!-- GOOGLE SEARCH CONSOLE: apna verification meta tag yahan paste karein -->
-  <!-- <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
-
+  <!-- GOOGLE SEARCH CONSOLE: <meta name="google-site-verification" content="YOUR_CODE" /> -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <!-- ADSTERRA POPUNDER script yahan paste karein -->
+</head>
+<body>
+  <div class="top-strip">
+    <span id="topOwnerText">Made by MR</span><span style="opacity:.45">|</span>
+    <a class="top-tg" id="topTgLink" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>Telegram</a>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-vp"><div class="ticker-track" id="tickerTrack"></div></div>
+    <button class="ticker-btn" id="tickerToggleBtn" aria-label="Pause or play ticker">II</button>
+  </div>
+  <div class="h-sticky"><header class="nav-pill">
+    <a href="#top" class="brand" aria-label="FreeBatchPro Home">
+      <div class="brand-icon" id="brandLogoSlot"><div class="f-bars"><span></span><span></span><span></span></div></div>
+      <span class="brand-word"><span id="brandMain">FreeBatch</span> <span class="pro-pill" id="brandBadge">Pro</span></span>
+    </a>
+    <div class="nav-act">
+      <button class="icon-btn amber" id="openToolsBtn" aria-label="Study Tools" title="Study Tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></button>
+      <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"><svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <a class="nav-tg" id="navTgLink" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>Telegram</a>
+    </div>
+  </header></div>
 
-  <!-- ADSTERRA POPUNDER: apna popunder <script> yahan paste karein -->
+  <main id="top" class="wrap">
+    <div class="ad-slot"><div class="ad-lbl">Advertisement</div><div class="ad-box" data-placeholder="true"><!-- ADSTERRA TOP BANNER --><span>Top Banner Ad Space</span></div></div>
+    <section class="hero">
+      <div class="hero-badge" id="heroBadge">INDIA'S FREE LEARNING HUB</div>
+      <h1>Stop paying<br/>for <span class="hero-hl">courses.</span></h1>
+      <p id="heroSubtitle">Study links, batch updates, and daily focus tools across 11+ platforms — organized in one clean place. No sign-up required.</p>
+      <div class="hero-ctas">
+        <a href="#platforms" class="btn-dk">Choose Platform ↓</a>
+        <a href="#offers" id="heroOfferBtn" class="btn-am" target="_blank" rel="noopener noreferrer">See more popular offers ↗</a>
+      </div>
+    </section>
+    <section class="stats-grid" id="statsGrid"></section>
+    <section id="platforms">
+      <div class="sec-head"><h2>Choose your platform</h2><span class="pill" id="platformCountPill">11+ PLATFORMS</span></div>
+      <div class="controls">
+        <div class="search-box">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search PW, Allen, Careerwill, Exampur..." autocomplete="off" />
+          <button class="clear-search" id="clearSearchBtn" aria-label="Clear search">×</button>
+        </div>
+        <div class="chips-row" id="filterChips"></div>
+      </div>
+      <div class="plat-grid" id="platformsGrid"></div>
+    </section>
+    <div class="ad-slot"><div class="ad-lbl">Advertisement</div><div class="ad-box" data-placeholder="true"><!-- ADSTERRA NATIVE BANNER --><span>Native Banner Ad Space</span></div></div>
+    <section id="batches"><div class="sec-head"><h2>Featured Tracks</h2><span class="pill">ORGANIZED BY MR</span></div><div class="tracks-grid" id="tracksGrid"></div></section>
+    <section id="mindset"><div class="sec-head"><h2>Recode your mindset</h2></div><div class="quotes-grid" id="quotesGrid"></div></section>
+    <section id="how"><div class="sec-head"><h2>How it works</h2></div><div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Choose your platform</h3><p>Search or filter exam platforms and star favorites to keep them pinned on top.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Open inside FreeBatchPro</h3><p>Open organized batch links or watch free embedded lectures and notes without sign-up.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Stay focused &amp; updated</h3><p>Use the focus timer, to-do list, marks calculator, and Telegram for backup links.</p></div>
+    </div></section>
+    <div class="ad-slot"><div class="ad-lbl">Advertisement</div><div class="ad-box rect" data-placeholder="true"><!-- ADSTERRA 300x250 --><span>300×250 Ad Space</span></div></div>
+    <section id="faq"><div class="sec-head"><h2>Frequently asked</h2></div><div class="faq-list" id="faqList"></div></section>
+    <section class="cta-banner">
+      <h2>Never miss a batch update.</h2>
+      <p>Join our official Telegram channel for instant alerts, fresh playlists, and live backup links whenever domains change.</p>
+      <div class="cta-row"><a id="ctaTgLink" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer" class="btn-am">Join Telegram Channel ↗</a><button class="btn-ol" id="shareSiteBtn">Share FreeBatchPro</button></div>
+    </section>
+    <footer>
+      <div class="f-links"><button data-modal="reportModal">Report / Contribute</button><button data-modal="installModal">Install App</button><button data-modal="aboutModal">About</button><button data-modal="disclaimerModal">Disclaimer</button><button data-modal="privacyModal">Privacy Policy</button></div>
+      <div class="f-copy" id="footerCopy">© 2026 FreeBatchPro — Organized &amp; managed by MR.</div>
+    </footer>
+  </main>
 
-  <style>
-    :root {
-      --bg: #FAF8F2;
-      --dot: rgba(17, 17, 17, 0.13);
-      --surface: #FFFDF7;
-      --surface-soft: #FFF4CC;
-      --surface-alt: #F4EFE0;
-      --text: #111111;
-      --muted: #52504A;
-      --border: #111111;
-      --amber: #F5B727;
-      --amber-soft: #FFF1C2;
-      --amber-deep: #D99B0C;
-      --green: #16A34A;
-      --green-bg: #DCFCE7;
-      --dark-card: #161512;
-      --dark-text: #FAF8F2;
-      --shadow-sm: 2px 2px 0 #111111;
-      --shadow-md: 4px 4px 0 #F5B727;
-      --shadow-blk: 3px 3px 0 #111111;
-      --shadow-amber: 5px 5px 0 #F5B727;
-      --font-head: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+  <div class="sticky-ad" id="stickyAd"><span data-placeholder="true"><!-- ADSTERRA STICKY 320x50 -->Sticky Banner Ad Space</span><button class="sticky-x" id="closeStickyAd" aria-label="Close ad">×</button></div>
 
-    [data-theme="dark"] {
-      --bg: #12120F;
-      --dot: rgba(245, 183, 39, 0.12);
-      --surface: #1C1B17;
-      --surface-soft: #2B2616;
-      --surface-alt: #24221C;
-      --text: #FAF8F2;
-      --muted: #CFCAC0;
-      --border: #F5B727;
-      --amber: #F5B727;
-      --amber-soft: #2E2712;
-      --green: #4ADE80;
-      --green-bg: #112A1B;
-      --dark-card: #0F0E0C;
-      --dark-text: #FAF8F2;
-      --shadow-sm: 2px 2px 0 rgba(245, 183, 39, 0.45);
-      --shadow-md: 4px 4px 0 rgba(245, 183, 39, 0.35);
-      --shadow-blk: 3px 3px 0 rgba(245, 183, 39, 0.4);
-      --shadow-amber: 5px 5px 0 rgba(245, 183, 39, 0.45);
-    }
+  <div class="modal-bg" id="noticeModal"><div class="modal-card"><button class="modal-x" data-close>×</button><span class="pill" style="display:inline-block;margin-bottom:10px">Official Channel • Live Backup Links</span><h2>Frequent strikes &amp; domain blocks</h2><p>Links can occasionally go down due to blocks or updates. Stay connected with our official Telegram channel so you always have fresh backup links.</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><a id="noticeTgLink" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer" class="btn-am" style="width:100%">Join Official Telegram ↗</a><button class="btn-dk" data-close style="width:100%;box-shadow:none">Continue to FreeBatchPro</button></div></div></div>
+  <div class="modal-bg" id="aboutModal"><div class="modal-card"><button class="modal-x" data-close>×</button><h2>About</h2><p>FreeBatchPro is a free learning platform built and organised by MR for students in India. We personally organise batch updates, study links, and daily resources for Boards, Foundation, JEE, NEET and Government Exams in one clean place — along with built-in study tools: a focus timer, a daily to-do list and a marks calculator. No sign-up is needed.</p></div></div>
+  <div class="modal-bg" id="disclaimerModal"><div class="modal-card"><button class="modal-x" data-close>×</button><h2>Disclaimer</h2><p>FreeBatchPro is an independent free learning platform organised and managed by us for students, along with built-in study tools. We do not host any copyrighted videos or files on our own servers. All external links, platform names and logos belong to their respective owners, and links can change or go offline at any time.</p></div></div>
+  <div class="modal-bg" id="privacyModal"><div class="modal-card"><button class="modal-x" data-close>×</button><h2>Privacy Policy</h2><p>FreeBatchPro requires no account or personal login. Your theme, pinned platforms, lecture progress, timer sessions, and daily to-do list stay inside your own browser storage (localStorage). Third-party ad networks shown here may use standard cookies under their own policies.</p></div></div>
+  <div class="modal-bg" id="reportModal"><div class="modal-card"><button class="modal-x" data-close>×</button><h2>Report / Contribute</h2><p>Copy any message below and send it on our official Telegram channel:</p><div class="tpl-box"><strong>Broken Link Report:</strong><br/><span id="tplBroken">Hi MR, the link for [Platform Name] on FreeBatchPro is not opening. Please update backup link.</span><div style="margin-top:8px"><button class="pill" data-copy="tplBroken">Copy</button></div></div><div class="tpl-box"><strong>Request New Batch:</strong><br/><span id="tplRequest">Hi MR, please add [Batch / Exam Name] from [Platform] on FreeBatchPro.</span><div style="margin-top:8px"><button class="pill" data-copy="tplRequest">Copy</button></div></div><div class="tpl-box"><strong>Share Notes / Free Playlist:</strong><br/><span id="tplNotes">Hi MR, I want to contribute [Subject/Chapter Notes PDF or Free YouTube Playlist link]: [Paste Link]</span><div style="margin-top:8px"><button class="pill" data-copy="tplNotes">Copy</button></div></div><a id="reportTgLink" href="https://t.me/Freebatchpro" target="_blank" rel="noopener noreferrer" class="btn-am" style="width:100%">Open Telegram Channel ↗</a></div></div>
+  <div class="modal-bg" id="installModal"><div class="modal-card"><button class="modal-x" data-close>×</button><h2>Install App</h2><p><strong>Android Chrome:</strong> Tap menu (<strong>⋮</strong>) → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p><p><strong>iPhone Safari:</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</p></div></div>
+  <div class="modal-bg" id="courseModal"><div class="modal-card wide"><button class="modal-x" data-close>×</button><span class="pill" style="display:inline-block;margin-bottom:8px">FreeBatchPro Player</span><h2 id="courseModalTitle">Platform</h2><p id="courseModalMeta" style="margin-bottom:8px"></p><div class="player-wrap" id="playerFrameWrap">Select a lecture below to play inside FreeBatchPro.</div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px;flex-wrap:wrap"><span style="font-size:12.5px;font-weight:800;color:var(--mu)" id="courseProgressText">0 / 0 lectures completed</span><a id="courseExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="pill hidden">Open Full Link ↗</a></div><div class="bar-w"><div class="bar-f" id="courseProgressBar"></div></div><div class="tool-tabs" style="grid-template-columns:repeat(2,1fr);margin-top:14px"><button class="tool-tab active" id="courseLecturesTab">Lectures</button><button class="tool-tab" id="courseNotesTab">Notes &amp; PDFs</button></div><div class="lec-list" id="lecturesPanel"></div><div class="lec-list hidden" id="notesPanel"></div></div></div>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-    body {
-      font-family: var(--font-body);
-      background: var(--bg) radial-gradient(var(--dot) 1.25px, transparent 1.25px) 0 0 / 20px 20px;
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-      padding-bottom: 84px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-    .hidden { display: none !important; }
-
-    /* Top Strip */
-    .top-strip {
-      background: #111111;
-      color: #FAF8F2;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border-bottom: 2px solid #111111;
-    }
-    .top-tg-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--amber);
-      color: #111111;
-      padding: 3px 12px;
-      border-radius: 999px;
-      border: 1.5px solid #111111;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.12s ease;
-    }
-    .top-tg-pill:active { transform: translate(1px, 1px); }
-
-    /* Notice Ticker */
-    .ticker-wrap {
-      display: flex;
-      align-items: stretch;
-      background: var(--amber);
-      color: #111111;
-      border-block: 2px solid #111111;
-      overflow: hidden;
-      height: 36px;
-    }
-    .ticker-viewport { flex: 1; overflow: hidden; display: flex; align-items: center; }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 30s linear infinite;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .ticker-track.paused { animation-play-state: paused; }
-    .ticker-item { padding: 0 22px; }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .ticker-btn {
-      width: 38px;
-      flex-shrink: 0;
-      background: var(--amber);
-      color: #111111;
-      border-left: 2px solid #111111;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-
-    /* Sticky Floating Header */
-    .header-sticky { position: sticky; top: 10px; z-index: 60; padding: 12px 12px 0; }
-    .nav-pill {
-      max-width: 1080px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      box-shadow: var(--shadow-md);
-      padding: 7px 9px 7px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .brand { display: flex; align-items: center; gap: 7px; flex-shrink: 0; min-width: 0; }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #111111;
-      border: 2px solid var(--amber);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .f-bars { display: flex; flex-direction: column; gap: 2.5px; width: 14px; }
-    .f-bars span { display: block; height: 3.2px; border-radius: 2px; background: #FAF8F2; }
-    .f-bars span:nth-child(1) { width: 14px; background: var(--amber); }
-    .f-bars span:nth-child(2) { width: 10px; }
-    .f-bars span:nth-child(3) { width: 6px; }
-    .brand-word {
-      font-family: var(--font-head);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .pro-pill {
-      background: var(--amber);
-      color: #111111;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 999px;
-      border: 1.5px solid #111111;
-    }
-    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.12s ease;
-    }
-    .icon-btn.amber { background: var(--amber); color: #111111; border-color: #111111; }
-    .icon-btn:active { transform: scale(0.93); }
-    .nav-tg {
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: #111111;
-      color: var(--amber);
-      border: 2px solid #111111;
-      box-shadow: 2px 2px 0 var(--amber);
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-    [data-theme="dark"] .nav-tg { background: var(--amber); color: #111111; border-color: #111111; box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.25); }
-    @media (max-width: 390px) {
-      .brand-word { font-size: 14px; }
-      .nav-tg { padding: 0 9px; font-size: 12px; }
-      .icon-btn { width: 32px; height: 32px; }
-      .brand-icon { width: 31px; height: 31px; }
-    }
-
-    /* Ad Slots */
-    .ad-slot { margin: 18px auto 0; max-width: 728px; text-align: center; }
-    .ad-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
-    .ad-box {
-      min-height: 54px;
-      background: var(--surface-alt);
-      border: 1.5px dashed var(--muted);
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      padding: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      overflow: hidden;
-    }
-    .ad-box.rect { max-width: 320px; min-height: 110px; margin: 0 auto; }
-
-    /* Hero */
-    .hero { text-align: center; padding: 30px 12px 18px; max-width: 780px; margin: 0 auto; }
-    .hero-badge {
-      display: inline-block;
-      background: var(--amber);
-      color: #111111;
-      border: 2px solid #111111;
-      border-radius: 999px;
-      padding: 5px 16px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      transform: rotate(-1.5deg);
-      box-shadow: 3px 3px 0 #111111;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(2.3rem, 8.2vw, 4.3rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-    }
-    .hero-hl {
-      display: inline-block;
-      background: var(--amber);
-      color: #111111;
-      padding: 0 14px 4px;
-      border-radius: 22px;
-      border: 2.5px solid #111111;
-    }
-    .hero p { font-size: clamp(0.98rem, 2.7vw, 1.15rem); color: var(--muted); max-width: 560px; margin: 0 auto 24px; font-weight: 500; }
-    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-
-    /* Shared Buttons */
-    .btn-dark, .btn-amber, .btn-outline-amber {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border-radius: 999px;
-      font-weight: 800;
-      transition: transform 0.12s ease;
-    }
-    .btn-dark {
-      background: #111111;
-      color: var(--amber);
-      border: 2px solid #111111;
-      padding: 12px 26px;
-      font-size: 15px;
-      box-shadow: var(--shadow-amber);
-    }
-    [data-theme="dark"] .btn-dark { background: var(--amber); color: #111111; border-color: #111111; box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.25); }
-    .btn-amber {
-      background: var(--amber);
-      color: #111111;
-      border: 2px solid #111111;
-      padding: 11px 22px;
-      font-size: 14px;
-      box-shadow: var(--shadow-blk);
-    }
-    .btn-outline-amber {
-      border: 2px solid var(--amber);
-      color: var(--amber);
-      padding: 10px 20px;
-      font-size: 14px;
-    }
-    .btn-dark:active, .btn-amber:active, .open-btn:active, .mini-btn:active { transform: translate(2px, 2px); }
-
-    /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px auto; }
-    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
-    .stat-card {
-      background: var(--dark-card);
-      color: var(--dark-text);
-      border: 2.5px solid var(--amber);
-      border-radius: 16px;
-      padding: 18px 14px;
-      text-align: center;
-      box-shadow: var(--shadow-amber);
-    }
-    .stat-val { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--amber); line-height: 1.1; }
-    .stat-lbl { font-size: 12px; font-weight: 600; opacity: 0.88; margin-top: 3px; }
-
-    /* Sections */
-    .sec-head { margin: 44px 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .sec-head h2 { font-family: var(--font-head); font-size: clamp(1.5rem, 4.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
-    .pill {
-      background: var(--amber);
-      color: #111111;
-      border: 2px solid #111111;
-      border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      box-shadow: 2px 2px 0 #111111;
-    }
-
-    /* Search & Filter */
-    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-    .search-box { position: relative; }
-    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-    .search-input {
-      width: 100%;
-      padding: 12px 42px 12px 42px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--amber); }
-    .clear-search {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      display: none;
-      place-items: center;
-      font-weight: 800;
-    }
-    .clear-search.show { display: grid; }
-    .chips-row { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
-    .chips-row::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
-      font-weight: 700;
-      transition: background-color 0.15s ease;
-    }
-    .chip.active { background: var(--amber); color: #111111; border-color: #111111; box-shadow: 2px 2px 0 #111111; }
-
-    /* Responsive Grids */
-    .platforms-grid, .tracks-grid, .quotes-grid, .steps-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    @media (min-width: 560px) { .platforms-grid, .tracks-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 720px) { .quotes-grid, .steps-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 920px) { .platforms-grid, .tracks-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    /* Platform Cards — Balanced Yellow & Cream */
-    .plat-card, .track-card, .step-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      min-width: 0;
-    }
-    .plat-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .plat-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      border: 2px solid #111111;
-      background: #FFFFFF;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      padding: 3px;
-    }
-    .plat-logo.dark-bg { background: #101A36; }
-    .plat-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .plat-mono {
-      width: 100%;
-      height: 100%;
-      border-radius: 9px;
-      color: #FFFFFF;
-      font-family: var(--font-head);
-      font-weight: 800;
-      font-size: 18px;
-      display: grid;
-      place-items: center;
-    }
-    .plat-info { flex: 1; min-width: 0; }
-    .plat-name-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-    .plat-name { font-family: var(--font-head); font-size: 17.5px; font-weight: 800; line-height: 1.15; }
-    .badge-new, .badge-free {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1.5px solid var(--green);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .badge-player {
-      background: var(--amber-soft);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .plat-cat { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
-    .plat-mini-actions { display: flex; gap: 6px; flex-shrink: 0; }
-    .mini-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid #111111;
-      background: #FFF4CC;
-      color: #111111;
-      box-shadow: 2px 2px 0 #111111;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-    .mini-btn.pinned { background: var(--amber); color: #111111; }
-    [data-theme="dark"] .mini-btn { background: #2C2716; color: var(--amber); border-color: var(--amber); box-shadow: 2px 2px 0 rgba(245, 183, 39, 0.4); }
-    [data-theme="dark"] .mini-btn.pinned { background: var(--amber); color: #111111; border-color: var(--amber); }
-
-    .plat-desc, .track-card p, .step-card p { font-size: 13px; color: var(--muted); flex: 1; }
-    .open-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: var(--amber);
-      color: #111111;
-      border: 2px solid #111111;
-      box-shadow: 3px 3px 0 #111111;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease;
-    }
-    [data-theme="dark"] .open-btn { box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.25); }
-    .open-btn.unlocked { background: var(--green); color: #FFFFFF; border-color: #111111; }
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 16px;
-      background: var(--surface);
-      border: 2px dashed var(--muted);
-      border-radius: 20px;
-      font-weight: 600;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Tracks, Quotes, Steps */
-    .track-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .track-card h3, .step-card h3 { font-family: var(--font-head); font-size: 17px; font-weight: 800; }
-    .quote-card { background: var(--amber-soft); border: 2px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
-    .quote-card p { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .quote-card span { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--amber);
-      color: #111111;
-      border: 2px solid #111111;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-head);
-      font-weight: 800;
-    }
-
-    /* FAQ */
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    .faq-item { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      font-family: var(--font-head);
-      font-size: 15.5px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .faq-a { display: none; padding: 0 16px 14px; font-size: 13.5px; color: var(--muted); }
-    .faq-item.open .faq-a { display: block; }
-    .faq-item.open .faq-icon { transform: rotate(45deg); }
-    .faq-icon { font-size: 20px; font-weight: 800; transition: transform 0.2s ease; flex-shrink: 0; }
-
-    /* CTA Banner & Footer */
-    .cta-banner {
-      margin: 44px 0 24px;
-      background: var(--dark-card);
-      color: var(--dark-text);
-      border: 2.5px solid var(--amber);
-      border-radius: 22px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: var(--shadow-amber);
-    }
-    .cta-banner h2 { font-family: var(--font-head); font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 800; color: var(--amber); margin-bottom: 8px; }
-    .cta-banner p { opacity: 0.88; font-size: 14px; max-width: 500px; margin: 0 auto 18px; }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    footer { border-top: 2px solid var(--border); padding: 22px
+  <div class="drawer-bg" id="toolsDrawer"><div class="drawer" role="dialog" aria-label="Study Tools">
+    <div class="drawer-head"><h2>Study Tools</h2><button class="icon-btn amber" id="closeToolsBtn" aria-label="Close">×</button></div>
+    <div class="tool-tabs"><button class="tool-tab active" data-tool="pomodoro">Timer</button><button class="tool-tab" data-tool="todo">To-Do</button><button class="tool-tab" data-tool="marks">Marks %</button></div>
+    <div class="tool-panel active" id="panel-pomodoro">
+      <div class="row-c" id="timerModeBtns"><button class="chip active" data-mins="25">25m Focus</button><button class="chip" data-mins="50">50m Deep</button><button class="chip" data-mins="5">5m Break</button></div>
+      <div style="display:flex;gap:8px"><input type="number" id="customMinsInput" class="tool-in" placeholder="Custom min (1-180)" min="1" max="180" /><button class="btn-am" id="applyCustomMinsBtn" style="padding:8px 14px">Set</button></div>
+      <div class="timer-disp" id="timerDisplay">25:00</div>
+      <div class="row-c"><button class="btn-am" id="timerStartBtn">Start</button><button class="btn-dk" id="timerResetBtn" style="box-shadow:none;padding:10px 20px">Reset</button></div>
+      <div style="text-align:center;font-size:12.5px;font-weight:700;color:var(--mu)" id="sessionCountText">Completed focus sessions: 0</div>
+    </div>
+    <div class="tool-panel" id="panel-todo">
+      <form style="display:flex;gap:8px" id="todoForm"><input type="text" class="tool-in" id="todoInput" placeholder="Add today's study task..." required maxlength="120" /><button type="submit" class="btn-am" style="padding:10px 14px">Add</button></form>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mu)"><span id="todoStats">0 / 0 completed</span><button id="clearDoneBtn" style="text-decoration:underline;font-weight:800">Clear done</button></div>
+      <div class="bar-w"><div class="bar-f" id="todoBar"></div></div>
+      <ul class="todo-list" id="todoList"></ul>
+    </div>
+    <div class="tool-panel" id="panel-marks">
+      <label style="font-size:13px;font-weight:700">Marks Obtained<input type="number" id="marksObt" class="tool-in" style="width:100%;margin-top:4px" placeholder="e.g. 450" min="0" step="any" /></label>
+      <label style="font-size:13px;font-weight:700">Total Marks<input type="number" id="marksTot" class="tool-in" style="width:100%;margin-top:4px" placeholder="e.g. 500" min="1" step="any" /></label>
+      <div class="calc-res"><div class="calc-pct" id="calcPct">0%</div><div style="font-size:13px;font-weight:700;color:var(--mu)" id="calcNote">Enter marks above</div></div>
+    </div>
+  </div></div>
+  <div class="toast" id="toast"></div>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
