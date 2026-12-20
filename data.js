@@ -24,33 +24,33 @@ const SITE_CONFIG = {
     { val: "0", lbl: "Sign-Up Needed" }
   ],
   tickerItems: [
-    "• 4 New Platforms Added: Careerwill, Unacademy Offline, Master Sahab & Exampur",
-    "• Built-in Study Tools: Focus Timer, To-Do List & Marks Calculator",
-    "• Join Official Telegram (t.me/Freebatchpro) for Live Backup Links"
+    "• 11 Platforms: Open study resources directly on the external platform",
+    "• Study Tools: Focus Timer, To-Do List & Marks % Calculator",
+    "• Telegram: Follow t.me/Freebatchpro for backup links and updates"
   ]
 };
 
 const PLATFORMS = [
-  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "JEE, NEET, Class 9–12 & Foundation batches inside FreeBatchPro.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Focused board exam & foundation batches with Notes & DPPs.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "adda247", name: "Adda247", short: "A24", color: "#DC2626", cats: ["Govt Exams"], desc: "Banking, SSC & state competitive exam prep batches.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "selectionway", name: "Selection Way", short: "SW", color: "#0284C7", cats: ["Govt Exams"], desc: "New way of learning for Govt & SSC exams.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "allen", name: "Allen", short: "AL", color: "#16A34A", cats: ["JEE / NEET", "Class 9–12"], desc: "JEE, NEET & classroom revision modules.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "missionjeet", name: "Mission Jeet", short: "MJ", color: "#EA580C", cats: ["Class 9–12", "Boards & Foundation"], desc: "Structured school boards & foundation prep.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "vibrant", name: "Vibrant Academy", short: "VA", color: "#B91C1C", cats: ["JEE / NEET"], desc: "Dedicated JEE Advanced & Main coaching tracks.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
-  { id: "careerwill", name: "Careerwill", short: "CW", color: "#1D4ED8", cats: ["Govt Exams"], desc: "Popular SSC, Railway & competitive exam batches.", logo: "", url: "", isNew: true, lectures: [], notes: [] },
-  { id: "unacademy", name: "Unacademy Offline", short: "UO", color: "#059669", cats: ["JEE / NEET"], desc: "Offline centre modules & test series updates.", logo: "", url: "", isNew: true, lectures: [], notes: [] },
-  { id: "mastersahab", name: "Master Sahab", short: "MS", color: "#0F3D91", cats: ["Class 9–12", "Boards & Foundation"], desc: "Clear Class 9–12 Boards & revision batches.", logo: "", url: "", isNew: true, lectures: [], notes: [] },
-  { id: "exampur", name: "Exampur", short: "EX", color: "#101A36", darkLogoBg: true, cats: ["Govt Exams"], desc: "Police, Railway, SSC & state govt exam prep.", logo: "", url: "", isNew: true, lectures: [], notes: [] }
+  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "Open PW study resources directly on the external platform.", logo: "", url: "https://pw.studyparcham.in/generate?platform=pw", isNew: false, lectures: [], notes: [] },
+  { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Open Next Toppers board and foundation resources directly.", logo: "", url: "https://www.studyparcham.in/nt/", isNew: false, lectures: [], notes: [] },
+  { id: "adda247", name: "Adda247", short: "A24", color: "#DC2626", cats: ["Govt Exams"], desc: "Open Adda247 banking, SSC and government exam resources directly.", logo: "", url: "https://studypanda.live/adda247", isNew: false, lectures: [], notes: [] },
+  { id: "selectionway", name: "Selection Way", short: "SW", color: "#0284C7", cats: ["Govt Exams"], desc: "Open Selection Way government and SSC exam resources directly.", logo: "", url: "https://platform.studyparcham.site/sway", isNew: false, lectures: [], notes: [] },
+  { id: "allen", name: "Allen", short: "AL", color: "#16A34A", cats: ["JEE / NEET", "Class 9–12"], desc: "JEE, NEET & classroom revision modules.", logo: "", url: "https://apps.nexthope.sbs/Allen", isNew: false, lectures: [], notes: [] },
+  { id: "missionjeet", name: "Mission Jeet", short: "MJ", color: "#EA580C", cats: ["Class 9–12", "Boards & Foundation"], desc: "Open Mission Jeet school, board and foundation resources directly.", logo: "", url: "https://platform.studyparcham.site/missionjeet", isNew: false, lectures: [], notes: [] },
+  { id: "vibrant", name: "Vibrant Academy", short: "VA", color: "#B91C1C", cats: ["JEE / NEET"], desc: "Open Vibrant Academy JEE preparation resources directly.", logo: "", url: "https://platform.studyparcham.site/vibrant", isNew: false, lectures: [], notes: [] },
+  { id: "careerwill", name: "Careerwill", short: "CW", color: "#1D4ED8", cats: ["Govt Exams"], desc: "Open Careerwill competitive exam resources directly.", logo: "", url: "https://apps.nexthope.sbs/careerwill/", isNew: true, lectures: [], notes: [] },
+  { id: "unacademy", name: "Unacademy Offline", short: "UO", color: "#059669", cats: ["JEE / NEET"], desc: "Open Unacademy Offline learning resources directly.", logo: "", url: "https://apps.nexthope.sbs/uncoffline/", isNew: true, lectures: [], notes: [] },
+  { id: "mastersahab", name: "Master Sahab", short: "MS", color: "#0F3D91", cats: ["Class 9–12", "Boards & Foundation"], desc: "Open Master Sahab board and revision resources directly.", logo: "", url: "https://apps.nexthope.sbs/mastersahab/", isNew: true, lectures: [], notes: [] },
+  { id: "exampur", name: "Exampur", short: "EX", color: "#101A36", darkLogoBg: true, cats: ["Govt Exams"], desc: "Open Exampur police, railway, SSC and state exam resources directly.", logo: "", url: "https://apps.nexthope.sbs/exampur/", isNew: true, lectures: [], notes: [] }
 ];
 
 const TRACKS = [
-  { title: "Boards Foundation", desc: "Structured Class 9th & 10th board preparation batches, notes & DPPs." },
-  { title: "JEE / NEET Complete Prep", desc: "Full PCM & PCB study resources and exam preparation." },
-  { title: "Classroom & Test Series", desc: "Regular revision schedules, practice sheets & mock test links." },
-  { title: "SSC & State Govt Exams", desc: "CGL, CHSL, Police & state-level competitive exam resources." },
-  { title: "SSC, Railway & Defence", desc: "Dedicated RRB, NTPC, Group-D & Defence batch updates." },
-  { title: "Offline Centre Resources", desc: "Organized classroom modules and offline centre batch support." }
+  { title: "Boards Foundation", desc: "Open direct platform links for Class 9–10 board and foundation study resources." },
+  { title: "JEE / NEET Complete Prep", desc: "Access JEE and NEET preparation resources through direct external platform links." },
+  { title: "Classroom & Test Series", desc: "Find classroom learning, revision schedules, practice and test-series resources." },
+  { title: "SSC & State Govt Exams", desc: "Direct links to CGL, CHSL, police and state-level exam preparation platforms." },
+  { title: "SSC, Railway & Defence", desc: "Explore SSC, RRB, NTPC, Group-D and defence preparation resources." },
+  { title: "Offline Centre Resources", desc: "Access available classroom and offline-centre learning resources directly." }
 ];
 
 const QUOTES = [
@@ -60,11 +60,11 @@ const QUOTES = [
 ];
 
 const FAQS = [
-  { q: "Is FreeBatchPro completely free to use?", a: "Yes. FreeBatchPro is organized for students with zero subscription fee and no sign-up required." },
-  { q: "What if a batch link or lecture stops working?", a: "Tap \"Report / Contribute\" in the footer to copy a quick message and send it on our official Telegram channel for a backup link." },
-  { q: "How do I save my favorite platforms?", a: "Tap the star icon on any platform card to pin it to the top and under the \"Saved ★\" filter." },
-  { q: "Can I contribute my notes or free playlists?", a: "Yes. Open \"Report / Contribute\" in the footer, copy the Notes / Free Playlist template, and send it on Telegram." },
-  { q: "Where are the Pomodoro timer and To-Do list?", a: "Tap the amber wrench icon in the top floating header anytime to open Study Tools." },
-  { q: "How do I install FreeBatchPro like an app?", a: "In Android Chrome tap menu (⋮) → \"Add to Home screen\" or \"Install app\"." }
+  { q: "How do I open a platform?", a: "Choose any platform card to open its external study link in a new browser tab. Search and category filters help you find a platform quickly." },
+  { q: "What if a platform link stops working?", a: "Use Report / Contribute to share the issue, then check the official Telegram channel for backup links and updates." },
+  { q: "How do I save my favorite platforms?", a: "Tap the star icon on any platform card to pin it to the top and under the Saved ★ filter." },
+  { q: "What can I do in Study Tools?", a: "Open Study Tools to use the focus Timer, To-Do list and Marks % calculator." },
+  { q: "Where can I find backup links?", a: "Join the official Telegram channel at https://t.me/Freebatchpro for backup links and updates." },
+  { q: "How do I install FreeBatchPro like an app?", a: "In Android Chrome tap menu (⋮) → Add to Home screen or Install app." }
 ];
 // End data.js
