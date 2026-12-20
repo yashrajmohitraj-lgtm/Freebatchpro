@@ -24,32 +24,29 @@ const SITE_CONFIG = {
     { val: "0", lbl: "Sign-Up Needed" }
   ],
   tickerItems: [
-    "• New App Portal Live: Enroll in Batches, Browse Subjects, Lectures, Notes & DPPs",
     "• 4 New Platforms Added: Careerwill, Unacademy Offline, Master Sahab & Exampur",
     "• Built-in Study Tools: Focus Timer, To-Do List & Marks Calculator",
     "• Join Official Telegram (t.me/Freebatchpro) for Live Backup Links"
   ]
 };
 
-// Saare platform cards ab seedha tumhare apne FreeBatchPro portal (portal.html) par khulenge.
-// Batches, Subjects, Lectures, Notes aur DPPs badalne ke liye portal-data.js edit karein.
 const PLATFORMS = [
-  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "JEE, NEET, Class 9–12 & Foundation batches inside FreeBatchPro.", logo: "", url: "portal.html?platform=pw", isNew: false, lectures: [], notes: [] },
-  { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Focused board exam & foundation batches with Notes & DPPs.", logo: "", url: "portal.html?platform=nexttoppers", isNew: false, lectures: [], notes: [] },
-  { id: "adda247", name: "Adda247", short: "A24", color: "#DC2626", cats: ["Govt Exams"], desc: "Banking, SSC & state competitive exam prep batches.", logo: "", url: "portal.html?platform=adda247", isNew: false, lectures: [], notes: [] },
-  { id: "selectionway", name: "Selection Way", short: "SW", color: "#0284C7", cats: ["Govt Exams"], desc: "New way of learning for Govt & SSC exams.", logo: "", url: "portal.html?platform=selectionway", isNew: false, lectures: [], notes: [] },
-  { id: "allen", name: "Allen", short: "AL", color: "#16A34A", cats: ["JEE / NEET", "Class 9–12"], desc: "JEE, NEET & classroom revision modules.", logo: "", url: "portal.html?platform=allen", isNew: false, lectures: [], notes: [] },
-  { id: "missionjeet", name: "Mission Jeet", short: "MJ", color: "#EA580C", cats: ["Class 9–12", "Boards & Foundation"], desc: "Structured school boards & foundation prep.", logo: "", url: "portal.html?platform=missionjeet", isNew: false, lectures: [], notes: [] },
-  { id: "vibrant", name: "Vibrant Academy", short: "VA", color: "#B91C1C", cats: ["JEE / NEET"], desc: "Dedicated JEE Advanced & Main coaching tracks.", logo: "", url: "portal.html?platform=vibrant", isNew: false, lectures: [], notes: [] },
-  { id: "careerwill", name: "Careerwill", short: "CW", color: "#1D4ED8", cats: ["Govt Exams"], desc: "Popular SSC, Railway & competitive exam batches.", logo: "", url: "portal.html?platform=careerwill", isNew: true, lectures: [], notes: [] },
-  { id: "unacademy", name: "Unacademy Offline", short: "UO", color: "#059669", cats: ["JEE / NEET"], desc: "Offline centre modules & test series updates.", logo: "", url: "portal.html?platform=unacademy", isNew: true, lectures: [], notes: [] },
-  { id: "mastersahab", name: "Master Sahab", short: "MS", color: "#0F3D91", cats: ["Class 9–12", "Boards & Foundation"], desc: "Clear Class 9–12 Boards & revision batches.", logo: "", url: "portal.html?platform=mastersahab", isNew: true, lectures: [], notes: [] },
-  { id: "exampur", name: "Exampur", short: "EX", color: "#101A36", darkLogoBg: true, cats: ["Govt Exams"], desc: "Police, Railway, SSC & state govt exam prep.", logo: "", url: "portal.html?platform=exampur", isNew: true, lectures: [], notes: [] }
+  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "JEE, NEET, Class 9–12 & Foundation batches inside FreeBatchPro.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Focused board exam & foundation batches with Notes & DPPs.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "adda247", name: "Adda247", short: "A24", color: "#DC2626", cats: ["Govt Exams"], desc: "Banking, SSC & state competitive exam prep batches.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "selectionway", name: "Selection Way", short: "SW", color: "#0284C7", cats: ["Govt Exams"], desc: "New way of learning for Govt & SSC exams.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "allen", name: "Allen", short: "AL", color: "#16A34A", cats: ["JEE / NEET", "Class 9–12"], desc: "JEE, NEET & classroom revision modules.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "missionjeet", name: "Mission Jeet", short: "MJ", color: "#EA580C", cats: ["Class 9–12", "Boards & Foundation"], desc: "Structured school boards & foundation prep.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "vibrant", name: "Vibrant Academy", short: "VA", color: "#B91C1C", cats: ["JEE / NEET"], desc: "Dedicated JEE Advanced & Main coaching tracks.", logo: "", url: "", isNew: false, lectures: [], notes: [] },
+  { id: "careerwill", name: "Careerwill", short: "CW", color: "#1D4ED8", cats: ["Govt Exams"], desc: "Popular SSC, Railway & competitive exam batches.", logo: "", url: "", isNew: true, lectures: [], notes: [] },
+  { id: "unacademy", name: "Unacademy Offline", short: "UO", color: "#059669", cats: ["JEE / NEET"], desc: "Offline centre modules & test series updates.", logo: "", url: "", isNew: true, lectures: [], notes: [] },
+  { id: "mastersahab", name: "Master Sahab", short: "MS", color: "#0F3D91", cats: ["Class 9–12", "Boards & Foundation"], desc: "Clear Class 9–12 Boards & revision batches.", logo: "", url: "", isNew: true, lectures: [], notes: [] },
+  { id: "exampur", name: "Exampur", short: "EX", color: "#101A36", darkLogoBg: true, cats: ["Govt Exams"], desc: "Police, Railway, SSC & state govt exam prep.", logo: "", url: "", isNew: true, lectures: [], notes: [] }
 ];
 
 const TRACKS = [
   { title: "Boards Foundation", desc: "Structured Class 9th & 10th board preparation batches, notes & DPPs." },
-  { title: "JEE / NEET Complete Prep", desc: "Full PCM & PCB study resources inside the FreeBatchPro Portal." },
+  { title: "JEE / NEET Complete Prep", desc: "Full PCM & PCB study resources and exam preparation." },
   { title: "Classroom & Test Series", desc: "Regular revision schedules, practice sheets & mock test links." },
   { title: "SSC & State Govt Exams", desc: "CGL, CHSL, Police & state-level competitive exam resources." },
   { title: "SSC, Railway & Defence", desc: "Dedicated RRB, NTPC, Group-D & Defence batch updates." },
@@ -64,7 +61,6 @@ const QUOTES = [
 
 const FAQS = [
   { q: "Is FreeBatchPro completely free to use?", a: "Yes. FreeBatchPro is organized for students with zero subscription fee and no sign-up required." },
-  { q: "How do Enroll Now and Study work?", a: "Open any platform to enter the FreeBatchPro Portal. Tap Enroll Now on any batch — it saves in your browser and changes to Study Now so you can open Subjects, Lectures, Notes and DPPs." },
   { q: "What if a batch link or lecture stops working?", a: "Tap \"Report / Contribute\" in the footer to copy a quick message and send it on our official Telegram channel for a backup link." },
   { q: "How do I save my favorite platforms?", a: "Tap the star icon on any platform card to pin it to the top and under the \"Saved ★\" filter." },
   { q: "Can I contribute my notes or free playlists?", a: "Yes. Open \"Report / Contribute\" in the footer, copy the Notes / Free Playlist template, and send it on Telegram." },
