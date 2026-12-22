@@ -1,36 +1,36 @@
 :root {
-  --bg: #FAF8F2;
+  --bg: #FAF9F5;
   --dot: rgba(17, 17, 17, 0.13);
-  --sf: #FFFDF7;
+  --sf: #FFFFFF;
   --sfs: #FFF4CC;
   --sfa: #F4EFE0;
   --tx: #111111;
-  --mu: #52504A;
-  --bd: #111111;
-  --am: #F5B727;
+  --mu: #555555;
+  --bd: #F4B82B;
+  --am: #F4B82B;
   --ams: #FFF1C2;
   --amd: #D99B0C;
   --gn: #16A34A;
   --gnb: #DCFCE7;
-  --dk: #161512;
-  --dkt: #FAF8F2;
+  --dk: #FFFFFF;
+  --dkt: #111111;
   --shs: 2px 2px 0 #111111;
-  --shm: 4px 4px 0 #F5B727;
+  --shm: 4px 4px 0 #F4B82B;
   --shb: 3px 3px 0 #111111;
-  --sha: 5px 5px 0 #F5B727;
+  --sha: 5px 5px 0 #F4B82B;
   --fh: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --fb: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 [data-theme="dark"] {
-  --bg: #12120F;
+  --bg: #0E0E0E;
   --dot: rgba(245, 183, 39, 0.12);
-  --sf: #1C1B17;
+  --sf: #181818;
   --sfs: #2B2616;
   --sfa: #24221C;
   --tx: #FAF8F2;
   --mu: #CFCAC0;
-  --bd: #F5B727;
+  --bd: #F4B82B;
   --ams: #2E2712;
   --gn: #4ADE80;
   --gnb: #112A1B;
@@ -856,3 +856,33 @@ footer { border-top: 2px solid var(--bd); padding: 22px 0 18px; margin-top: 24px
   text-overflow: ellipsis;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Theme polish: clean white mode with bold amber card outlines. */
+:root { --bg:#FAF9F5; --dot:rgba(17,17,17,.09); --sf:#FFFFFF; --sfs:#FFF8E5; --sfa:#FFFDF7; --tx:#111111; --mu:#555555; --bd:#F4B82B; --am:#F4B82B; --ams:#FFF4CC; --dk:#FFFFFF; --dkt:#111111; }
+:root:not([data-theme="dark"]) .top-strip { background:#FFFFFF; color:#111111; border-bottom:2.5px solid #F4B82B; }
+:root:not([data-theme="dark"]) .ticker-wrap { border-color:#F4B82B; }
+:root:not([data-theme="dark"]) .nav-pill,
+:root:not([data-theme="dark"]) .stat-card,
+:root:not([data-theme="dark"]) .plat-card,
+:root:not([data-theme="dark"]) .track-card,
+:root:not([data-theme="dark"]) .step-card,
+:root:not([data-theme="dark"]) .quote-card,
+:root:not([data-theme="dark"]) .faq-item,
+:root:not([data-theme="dark"]) .cta-banner,
+:root:not([data-theme="dark"]) .modal-card,
+:root:not([data-theme="dark"]) .sticky-ad,
+:root:not([data-theme="dark"]) footer {
+ background:#FFFFFF; color:#111111; border:2.5px solid #F4B82B; border-radius:20px;
+}
+:root:not([data-theme="dark"]) .stat-val,
+:root:not([data-theme="dark"]) .cta-banner h2 { color:#111111; }
+:root:not([data-theme="dark"]) .cta-banner p { opacity:1; color:#555555; }
+:root:not([data-theme="dark"]) footer { padding:20px 12px; }
+:root:not([data-theme="dark"]) .badge-free { color:#16A34A; background:#DCFCE7; border:1.5px solid #16A34A; }
+:root:not([data-theme="dark"]) .pill,
+:root:not([data-theme="dark"]) .btn-am,
+:root:not([data-theme="dark"]) .open-btn,
+:root:not([data-theme="dark"]) .chip.active { background:#F4B82B; color:#111111; }
+:root:not([data-theme="dark"]) .nav-pill { border-radius:999px; }
+:root:not([data-theme="dark"]) .modal-card { border-radius:26px; }
+[data-theme="dark"] { --bg:#0E0E0E; --dot:rgba(245,183,39,.12); --sf:#181818; --tx:#FFFFFF; --mu:#CFCAC0; --bd:#F4B82B; --am:#F4B82B; --dk:#0E0E0E; --dkt:#FFFFFF; }
