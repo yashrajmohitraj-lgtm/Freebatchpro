@@ -41,7 +41,7 @@ function initConfig() {
   $("brandBadge").textContent = SITE_CONFIG.brandBadge;
   $("heroBadge").textContent = SITE_CONFIG.heroBadge;
   $("heroSubtitle").textContent = SITE_CONFIG.heroSubtitle;
-  $("footerCopy").textContent = `© ${SITE_CONFIG.year} ${SITE_CONFIG.brandMain}${SITE_CONFIG.brandBadge} — Organized & managed by ${SITE_CONFIG.ownerShort}.`;
+  $("footerCopy").textContent = `© ${SITE_CONFIG.year} ${SITE_CONFIG.brandMain}${SITE_CONFIG.brandBadge} — Organized & managed by ${SITE_CONFIG.ownerShort} (Mohit Raj)`;
   $("platformCountPill").textContent = `${PLATFORMS.length}+ PLATFORMS`;
   const tg = safeUrl(SITE_CONFIG.telegramUrl) || "#";
   ["topTgLink","navTgLink","ctaTgLink","noticeTgLink","reportTgLink"].forEach(id => { $(id).href = tg; });
@@ -50,12 +50,18 @@ function initConfig() {
   const ti = SITE_CONFIG.tickerItems.map(t => `<span class="ticker-item">${esc(t)}</span>`).join("");
   $("tickerTrack").innerHTML = ti + ti;
   $("statsGrid").innerHTML = SITE_CONFIG.stats.map(s => `<div class="stat-card"><div class="stat-val">${esc(s.val)}</div><div class="stat-lbl">${esc(s.lbl)}</div></div>`).join("");
-  $("tracksGrid").innerHTML = TRACKS.map(t => `<div class="track-card"><div class="track-top"><h3>${esc(t.title)}</h3><span class="badge-free">• FREE</span></div><p>${esc(t.desc)}</p></div>`).join("");
+  $("tracksGrid").innerHTML = TRACKS.map(t => {
+    const category=/board/i.test(t.title)?"Boards & Foundation":/jee|neet/i.test(t.title)?"JEE / NEET":/ssc|govt/i.test(t.title)?"Govt Exams":/classroom|test/i.test(t.title)?"Class 9–12":"All";
+    const matches=PLATFORMS.filter(p=>category==="All"||p.cats.includes(category));
+    return `<div class="track-card"><div class="track-top"><h3>${esc(t.title)}</h3><span class="badge-free">• FREE</span></div><p>${esc(t.desc)}</p><div class="track-links">${matches.map(p=>`<button class="track-link" data-track-open="${esc(p.id)}">${esc(p.name)} <span>↗</span></button>`).join("")}</div></div>`;
+  }).join("");
+  $("tracksGrid").onclick=e=>{const b=e.target.closest("[data-track-open]");if(b)openPlat(b.dataset.trackOpen);};
   $("quotesGrid").innerHTML = QUOTES.map(q => `<div class="quote-card"><p>${esc(q.text)}</p><span>${esc(q.tag)}</span></div>`).join("");
   $("faqList").innerHTML = FAQS.map(f => `<div class="faq-item"><button class="faq-q"><span>${esc(f.q)}</span><span class="faq-icon">+</span></button><div class="faq-a">${esc(f.a)}</div></div>`).join("");
   document.querySelectorAll(".faq-q").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
   if (!SITE_CONFIG.showAdPlaceholders) document.querySelectorAll(".ad-slot").forEach(s => { if (s.querySelector('[data-placeholder="true"]')) s.classList.add("hidden"); });
-  if (!SITE_CONFIG.stickyAdEnabled || (!SITE_CONFIG.showAdPlaceholders && $("stickyAd").querySelector('[data-placeholder="true"]'))) { $("stickyAd").classList.add("hidden"); document.body.style.paddingBottom = "24px"; }
+  if (SITE_CONFIG.showAdBanner === false) $("stickyAd").classList.add("hidden");
+  if (!SITE_CONFIG.stickyAdEnabled || SITE_CONFIG.showAdBanner === false || (!SITE_CONFIG.showAdPlaceholders && $("stickyAd").querySelector('[data-placeholder="true"]'))) { $("stickyAd").classList.add("hidden"); document.body.style.paddingBottom = "28px"; }
 }
 
 function setTheme(t) {
@@ -78,10 +84,19 @@ function renderChips() {
   document.querySelectorAll("#filterChips .chip").forEach(b => b.onclick = () => { activeFilter = b.dataset.f; renderChips(); renderPlatforms(); });
 }
 
+function renderRecent() {
+  const recent = lsG("fbp_recent", []).filter(id => PLATFORMS.some(p => p.id === id)).slice(0, 4);
+  $("recentWrap").classList.toggle("hidden", !recent.length);
+  $("recentList").innerHTML = recent.map(id => { const p=PLATFORMS.find(x=>x.id===id); return p ? `<button class="recent-pill" data-recent="${esc(p.id)}">${esc(p.name)}</button>` : ""; }).join("");
+}
+$("recentList").onclick = e => { const b=e.target.closest("[data-recent]"); if(b) openPlat(b.dataset.recent); };
+
 function renderPlatforms() {
   const q = $("searchInput").value.trim().toLowerCase();
   $("clearSearchBtn").classList.toggle("show", Boolean(q));
   const list = PLATFORMS.filter(p => (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cats.some(c => c.toLowerCase().includes(q))) && (activeFilter === "All" || (activeFilter === "Saved" ? pinnedIds.includes(p.id) : p.cats.includes(activeFilter))));
+  $("platformLiveCount").textContent = `Showing ${list.length} of ${PLATFORMS.length} platforms`;
+  renderRecent();
   list.sort((a, b) => (pinnedIds.includes(b.id) ? 1 : 0) - (pinnedIds.includes(a.id) ? 1 : 0));
   if (!list.length) {
     $("platformsGrid").innerHTML = `<div class="empty-state"><span>No matching platform found.</span><button class="btn-am" id="resetF">Show All Platforms</button></div>`;
@@ -92,24 +107,49 @@ function renderPlatforms() {
     const pin = pinnedIds.includes(p.id), ok = unlockedIds.has(p.id), lu = safeUrl(p.logo);
     const hasP = (p.lectures && p.lectures.length) || (p.notes && p.notes.length);
     const lbl = SITE_CONFIG.smartlinkUrl && !ok ? "Unlock Link (1/2) →" : (hasP ? "Open Player →" : "Open Batches →");
-    return `<article class="plat-card"><div class="plat-top"><div class="plat-logo ${p.darkLogoBg ? "dark-bg" : ""}">${lu ? `<img src="${esc(lu)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"/>` : ""}<div class="plat-mono" style="background:${esc(p.color)};display:${lu ? "none" : "grid"}">${esc(p.short)}</div></div><div class="plat-info"><div class="plat-name-wrap"><h3 class="plat-name">${esc(p.name)}</h3>${p.isNew ? '<span class="badge-new">NEW</span>' : ""}${hasP ? '<span class="badge-player">PLAYER</span>' : ""}</div><div class="plat-cat">${esc(p.cats[0] || "")}</div></div><div class="plat-mini"><button class="mini-btn ${pin ? "pinned" : ""}" data-pin="${esc(p.id)}" aria-label="Pin ${esc(p.name)}">${STAR(pin)}</button><button class="mini-btn" data-share="${esc(p.id)}" aria-label="Share ${esc(p.name)}">${SHARE}</button></div></div><p class="plat-desc">${esc(p.desc)}</p><button class="open-btn ${ok ? "unlocked" : ""}" data-open="${esc(p.id)}">${lbl}</button></article>`;
+    return `<article class="plat-card"><div class="plat-top"><div class="plat-logo ${p.darkLogoBg ? "dark-bg" : ""}">${lu ? `<img src="${esc(lu)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"/>` : ""}<div class="plat-mono" style="background:${esc(p.color)};display:${lu ? "none" : "grid"}">${esc(p.short)}</div></div><div class="plat-info"><div class="plat-name-wrap"><h3 class="plat-name">${esc(p.name)}</h3>${p.isNew ? '<span class="badge-new">NEW</span>' : ""}${hasP ? '<span class="badge-player">PLAYER</span>' : ""}</div><div class="plat-cat">${esc(p.cats[0] || "")}</div></div><div class="plat-mini"><button class="mini-btn ${pin ? "pinned" : ""}" data-pin="${esc(p.id)}" aria-label="Pin ${esc(p.name)}">${STAR(pin)}</button><button class="mini-btn" data-copy-link="${esc(p.id)}" aria-label="Copy ${esc(p.name)} link" title="Copy link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button class="mini-btn" data-share="${esc(p.id)}" aria-label="Share ${esc(p.name)}">${SHARE}</button></div></div><p class="plat-desc">${esc(p.desc)}</p><button class="open-btn ${ok ? "unlocked" : ""}" data-open="${esc(p.id)}">${lbl}</button></article>`;
   }).join("");
 }
 
 $("platformsGrid").onclick = e => {
-  const pb = e.target.closest("[data-pin]"), sb = e.target.closest("[data-share]"), ob = e.target.closest("[data-open]");
+  const pb = e.target.closest("[data-pin]"), cb = e.target.closest("[data-copy-link]"), sb = e.target.closest("[data-share]"), ob = e.target.closest("[data-open]");
   if (pb) { const id = pb.dataset.pin; pinnedIds = pinnedIds.includes(id) ? pinnedIds.filter(x => x !== id) : [...pinnedIds, id]; lsS("fbp_pins", pinnedIds); toast(pinnedIds.includes(id) ? "Pinned to top ★" : "Removed"); renderPlatforms(); }
+  else if (cb) { const p = PLATFORMS.find(x => x.id === cb.dataset.copyLink); if (p) copyPlatformUrl(p); }
   else if (sb) { const p = PLATFORMS.find(x => x.id === sb.dataset.share); shareSite(p ? p.name : ""); }
   else if (ob) openPlat(ob.dataset.open);
 };
 
+let redirectTimer = null;
+function rememberPlatform(p) {
+  lsS("fbp_recent", [p.id, ...lsG("fbp_recent", []).filter(id => id !== p.id)].slice(0,4)); renderRecent();
+}
+function copyPlatformUrl(p) {
+  const url=safeUrl(p.url); if(!url)return toast("No link available");
+  const done=()=>toast("Link copied!");
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done).catch(()=>fbCopy(url)); else fbCopy(url);
+}
+function closeRedirect() {
+  if(redirectTimer) clearTimeout(redirectTimer); redirectTimer=null;
+  $("redirectOverlay").classList.remove("open"); $("redirectOverlay").setAttribute("aria-hidden","true");
+}
+function showRedirect(p,targetUrl) {
+  let hostname=""; try { hostname=new URL(targetUrl,location.href).hostname.toLowerCase(); } catch {}
+  $("redirectHeading").textContent=hostname.includes("nexthope") ? "Opening Nexthope" : `Opening ${p.name}`;
+  $("redirectDetail").textContent=`${p.name} · Redirecting in a moment...`;
+  $("redirectOpenNow").href=targetUrl;
+  $("redirectLogo").innerHTML=safeUrl(SITE_CONFIG.siteLogo) ? `<img src="${esc(safeUrl(SITE_CONFIG.siteLogo))}" alt="FreeBatchPro logo">` : '<div class="f-bars"><span></span><span></span><span></span></div>';
+  $("redirectOverlay").classList.add("open"); $("redirectOverlay").setAttribute("aria-hidden","false");
+  redirectTimer=setTimeout(()=>{redirectTimer=null;window.location.href=targetUrl;},1200);
+}
 function openPlat(id) {
-  const p = PLATFORMS.find(x => x.id === id); if (!p) return;
-  const sm = safeUrl(SITE_CONFIG.smartlinkUrl);
-  if (sm && !unlockedIds.has(id)) { window.open(sm, "_blank", "noopener,noreferrer"); unlockedIds.add(id); renderPlatforms(); toast(`Unlocked! Tap again for ${p.name}`); return; }
-  if ((p.lectures && p.lectures.length) || (p.notes && p.notes.length)) { openCourse(p); return; }
-  const tu = safeUrl(p.url);
-  if (tu) { if (/^https?:\/\//i.test(tu)) window.open(tu, "_blank", "noopener,noreferrer"); else location.href = tu; } else toast(`${p.name}: link ya lectures data.js mein add karein!`);
+  const p=PLATFORMS.find(x=>x.id===id); if(!p)return;
+  const sm=safeUrl(SITE_CONFIG.smartlinkUrl);
+  if(sm && !unlockedIds.has(id)){window.open(sm,"_blank","noopener,noreferrer");unlockedIds.add(id);renderPlatforms();toast(`Unlocked! Tap again for ${p.name}`);return;}
+  if((p.lectures&&p.lectures.length)||(p.notes&&p.notes.length)){openCourse(p);return;}
+  const tu=safeUrl(p.url);
+  if(tu && /^https?:\/\//i.test(tu)){rememberPlatform(p);showRedirect(p,tu);}
+  else if(tu)window.location.href=tu;
+  else toast(`${p.name}: link ya lectures data.js mein add karein!`);
 }
 
 function openCourse(p) {
@@ -169,6 +209,8 @@ function shareSite(name) {
 }
 $("shareSiteBtn").onclick = () => shareSite("");
 $("searchInput").oninput = renderPlatforms;
+$("redirectCancel").onclick = closeRedirect;
+$("redirectOverlay").addEventListener("click",e=>{if(e.target===$("redirectOverlay"))closeRedirect();});
 $("clearSearchBtn").onclick = () => { $("searchInput").value = ""; renderPlatforms(); $("searchInput").focus(); };
 
 const closeModals = () => document.querySelectorAll(".modal-bg.open").forEach(m => { if (m.id === "noticeModal") ssS("fbp_ns_v2", "1"); if (m.id === "courseModal") { $("playerFrameWrap").innerHTML = "Select a lecture below."; playingLecId = null; } m.classList.remove("open"); });
@@ -176,7 +218,7 @@ document.querySelectorAll("[data-modal]").forEach(b => b.onclick = () => $(b.dat
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeModals);
 document.querySelectorAll(".modal-bg").forEach(bg => bg.onclick = e => { if (e.target === bg) closeModals(); });
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyStr($(b.dataset.copy).innerText));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModals(); $("toolsDrawer").classList.remove("open"); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeRedirect(); closeModals(); $("toolsDrawer").classList.remove("open"); } });
 
 $("closeStickyAd").onclick = () => { $("stickyAd").classList.add("hidden"); document.body.style.paddingBottom = "24px"; };
 addEventListener("scroll", () => $("scrollTopBtn").classList.toggle("show", scrollY > 380));
@@ -233,5 +275,6 @@ $("marksTot").oninput = calc;
 initConfig();
 renderChips();
 renderPlatforms();
+renderRecent();
 if (SITE_CONFIG.showNoticePopup && !ssG("fbp_ns_v2")) setTimeout(() => $("noticeModal").classList.add("open"), 700);
 // End app.js
