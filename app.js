@@ -28,10 +28,10 @@ function copyStr(txt) {
     navigator.clipboard.writeText(txt).then(() => toast("Copied!")).catch(() => fbCopy(txt));
   } else fbCopy(txt);
 }
-function fbCopy(txt) {
+function fbCopy(txt, successMessage = "Copied!") {
   const a = document.createElement("textarea"); a.value = txt; a.style.position = "fixed"; a.style.opacity = "0";
   document.body.appendChild(a); a.select();
-  try { document.execCommand("copy"); toast("Copied!"); } catch { toast("Copy manually"); }
+  try { document.execCommand("copy"); toast(successMessage); } catch { toast("Copy manually"); }
   a.remove();
 }
 
@@ -126,7 +126,7 @@ function rememberPlatform(p) {
 function copyPlatformUrl(p) {
   const url=safeUrl(p.url); if(!url)return toast("No link available");
   const done=()=>toast("Link copied!");
-  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done).catch(()=>fbCopy(url)); else fbCopy(url);
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done).catch(()=>fbCopy(url,"Link copied!")); else fbCopy(url,"Link copied!");
 }
 function closeRedirect() {
   if(redirectTimer) clearTimeout(redirectTimer); redirectTimer=null;
