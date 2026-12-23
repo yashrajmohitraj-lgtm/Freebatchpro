@@ -13,7 +13,8 @@ const SITE_CONFIG = {
   heroBadge: "INDIA'S FREE LEARNING HUB",
   heroSubtitle: "Study links, batch updates, and daily focus tools across 11+ platforms — organized in one clean place. No sign-up required.",
   showNoticePopup: true,
-  showAdPlaceholders: true, // false karne par khaali dashed boxes chhup jayenge
+  showAdPlaceholders: true,
+  showAdBanner: false, // Hide the empty sticky ad placeholder by default // false karne par khaali dashed boxes chhup jayenge
   stickyAdEnabled: true,
   defaultTheme: "light", // "light" ya "dark"
   filterCategories: ["All", "Saved", "Boards & Foundation", "Class 9–12", "JEE / NEET", "Govt Exams"],
