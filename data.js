@@ -32,8 +32,8 @@ const SITE_CONFIG = {
 };
 
 const PLATFORMS = [
-  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "Open PW study resources directly on the external platform.", logo: "logos/1797686602311.png", url: "https://pw.studyparcham.in/generate?platform=pw", isNew: false, lectures: [], notes: [] },
-  { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Open Next Toppers board and foundation resources directly.", logo: "logos/1797686366339.png", url: "https://apps.nexthope.sbs/nexttopper/", isNew: false, lectures: [], notes: [] },
+  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "Open PW study resources directly on the external platform.", logo: "logos/1797686602311.png", url: "/pw/", isNew: false, lectures: [], notes: [] },
+  { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Open Next Toppers board and foundation resources directly.", logo: "logos/1797686366339.png", url: "/nt/", isNew: false, lectures: [], notes: [] },
   { id: "adda247", name: "Adda247", short: "A24", color: "#DC2626", cats: ["Govt Exams"], desc: "Open Adda247 banking, SSC and government exam resources directly.", logo: "logos/1797601242919.png", url: "https://studypanda.live/adda247", isNew: false, lectures: [], notes: [] },
   { id: "selectionway", name: "Selection Way", short: "SW", color: "#0284C7", cats: ["Govt Exams"], desc: "Open Selection Way government and SSC exam resources directly.", logo: "logos/1797686492536.png", url: "https://apps.nexthope.sbs/sw/", isNew: false, lectures: [], notes: [] },
   { id: "allen", name: "Allen", short: "AL", color: "#16A34A", cats: ["JEE / NEET", "Class 9–12"], desc: "JEE, NEET & classroom revision modules.", logo: "logos/1797599604877.png", url: "https://apps.nexthope.sbs/Allen", isNew: false, lectures: [], notes: [] },
