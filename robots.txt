@@ -1,5 +1,4 @@
-# Replace YOUR-DOMAIN-HERE once the final subdomain is connected.
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-DOMAIN-HERE/sitemap.xml
+Sitemap: https://freebatchpro.pages.dev/sitemap.xml
