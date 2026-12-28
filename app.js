@@ -117,6 +117,7 @@ $("platformsGrid").onclick = e => {
   else if (cb) { const p = PLATFORMS.find(x => x.id === cb.dataset.copyLink); if (p) copyPlatformUrl(p); }
   else if (sb) { const p = PLATFORMS.find(x => x.id === sb.dataset.share); shareSite(p ? p.name : ""); }
   else if (ob) openPlat(ob.dataset.open);
+  else if (e.target.closest(".plat-card")?.querySelector('[data-open="nexttoppers"]')) openPlat("nexttoppers");
 };
 
 let redirectTimer = null;
@@ -143,6 +144,11 @@ function showRedirect(p,targetUrl) {
 }
 function openPlat(id) {
   const p=PLATFORMS.find(x=>x.id===id); if(!p)return;
+  if (id === "nexttoppers") {
+    rememberPlatform(p);
+    window.location.assign(p.url);
+    return;
+  }
   const sm=safeUrl(SITE_CONFIG.smartlinkUrl);
   if(sm && !unlockedIds.has(id)){window.open(sm,"_blank","noopener,noreferrer");unlockedIds.add(id);renderPlatforms();toast(`Unlocked! Tap again for ${p.name}`);return;}
   if((p.lectures&&p.lectures.length)||(p.notes&&p.notes.length)){openCourse(p);return;}
