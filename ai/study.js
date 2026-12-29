@@ -110,11 +110,29 @@ function failed(){
  clearTimeout(timer);worker?.terminate();worker=null;busy(false);
  status.textContent='AI could not load or respond. Check your connection and available memory, or try a shorter question.';
 }
+// Only handle complete, simple arithmetic questions. Never evaluate user code.
+function calculate(text){
+ const parsed=text.match(/^(?:what is |calculate |solve )?(-?\d{1,7})\s*([+*/×÷−-])\s*(-?\d{1,7})\s*(?:=|\?(?:\s*answer in one word\.?)?)?$/i);
+ if(!parsed)return;
+ const [,left,op,right]=parsed,a=Number(left),b=Number(right);
+ const value={'+':a+b,'-':a-b,'−':a-b,'*':a*b,'×':a*b,'/':a/b,'÷':a/b}[op];
+ return Number.isFinite(value)?a+' '+op+' '+b+' = '+value:'Division by zero is undefined.';
+}
 $('form').onsubmit=e=>{
  e.preventDefault();
  const text=input.value.trim();
  if(!text || text.length>3000){status.textContent='Enter 1–3,000 characters for AI.';return}
  if(mode!=='ai')reset();
+ const computed=['ai','doubt'].includes(mode) && calculate(text);
+ if(computed){
+  status.textContent='Calculated on this device.';
+  card('Calculator',computed);
+  if(mode==='ai'){
+   history.push({role:'user',content:text},{role:'assistant',content:computed});
+   input.value='';
+  }
+  return;
+ }
  const prompt=mode==='planner'?text+'; '+$('#days').value+' days, '+$('#minutes').value+' minutes per day':text;
  const messages=[{role:'system',content:'You are a study tutor. '+instruction+' Reply in '+$('select').value+'.'},...history.slice(-4),{role:'user',content:prompt}];
  busy(true);status.textContent=worker?'Thinking…':'Starting on-device AI…';
@@ -131,7 +149,7 @@ $('form').onsubmit=e=>{
     history.push(messages.at(-1),{role:'assistant',content:data.answer});
     card('You',text);input.value='';
    }
-   card('FreeBatchPro AI',data.answer).scrollIntoView({block:'nearest'});
+   card('AI draft · Verify facts and calculations',data.answer).scrollIntoView({block:'nearest'});
    go.textContent='Ask AI';
   };
   worker.postMessage(messages);
