@@ -67,8 +67,9 @@ function duration(value) {
 }
 function card(item,i) {
   const name = (level===1 && item.subject) || item.name || item.title || item.topic || 'Untitled';
-  const id = item._id || item.id || item.batch_id;
-  const node = el(level===3 || !id ? 'article' : 'a','','card');
+  const id = (level===3 && (item.scheduleId || item.childId || item.child_id)) || item._id || item.id || item.batch_id;
+  const videoId = item.videoDetails?.id || item.videoDetails?._id || item.videoId || item.video_id;
+  const node = el((level===3 && !videoId) || !id ? 'article' : 'a','','card');
   let detail,fields;
   if (level===0) {
     const box = imageBox(item.photo || item.imageUrl,'PW');
@@ -91,7 +92,14 @@ function card(item,i) {
     detail = 'Lecture '+String(i+1).padStart(2,'0');
   }
   const info = el('div',detail,'info');
-  if (fields && id) {
+  if (level===3 && id && videoId) {
+    const image = item.videoDetails?.image || item.thumbnail;
+    node.href = '/player?' + new URLSearchParams({
+      batch_id:batch,subject_id:subject,child_id:id,video_id:videoId,title:name,
+      image:typeof image==='string' ? image : ''
+    });
+    info.append(el('span','▶'));
+  } else if (fields && id) {
     node.href = route(level+1,fields);
     info.append(el('span','→'));
   }
