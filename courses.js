@@ -1,13 +1,17 @@
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const get = key => params.get(key) || '';
+const nt = get('source') === 'nt';
+const source = nt ? {source:'nt'} : {};
+const platform = nt ? 'Next Toppers' : 'PW';
+const start = nt ? '/batches?source=nt' : '/batches';
 const level = ['batches','batch','subject','chapters'].indexOf(location.pathname.split('/')[1].replace(/\.html$/, ''));
 const labels = ['Batches','Subjects','Chapters','Lectures'];
 const [batch, subject, topic] = ['batch_id','subject_id','topic_id'].map(get);
 const title = get('name') || labels[level];
 const page = Math.max(1, parseInt(get('page'),10) || 1);
 const limit = Math.min(100, Math.max(1, parseInt(get('limit'),10) || 12));
-const query = n => new URLSearchParams({page:n,limit,search:get('search'),filter:get('filter')});
+const query = n => new URLSearchParams({...source,page:n,limit,search:get('search'),filter:get('filter')});
 const listUrl = '/batches?' + query(page);
 const grid = $('section');
 const status = $('[role=status]');
@@ -34,11 +38,26 @@ if (level >= 2) link($('nav'),get('batch_name') || 'Subjects',
   route(1,{batch_id:batch,name:get('batch_name')}));
 if (level === 3) link($('nav'),get('subject_name') || 'Chapters',
   route(2,{batch_id:batch,subject_id:subject,name:get('subject_name'),batch_name:get('batch_name')}));
-$('small').textContent = 'PW  /  ' + labels[level];
+$('small').textContent = platform + '  /  ' + labels[level];
 $('h1').textContent = level ? title : 'Explore batches';
-document.title = (level ? title : 'PW Batches') + ' · FreeBatchPro';
+document.title = (level ? title : platform+' Batches') + ' · FreeBatchPro';
 if (!level) {
   form.hidden = false;
+  const tabs = el('div','','platforms');
+  link(tabs,'PW','/batches');
+  link(tabs,'Next Toppers','/batches?source=nt');
+  tabs.children[Number(nt)].setAttribute('aria-current','page');
+  form.before(tabs);
+  if (nt) {
+    const hidden = el('input');
+    hidden.type='hidden';
+    hidden.name='source';
+    hidden.value='nt';
+    form.append(hidden);
+    $('select').replaceChildren(new Option('All classes',''));
+    for(const exam of ['Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12','NEET','JEE'])
+      $('select').add(new Option(exam,exam));
+  }
   $('input').value = get('search');
   $('select').value = get('filter');
   $('select').onchange = () => form.requestSubmit();
@@ -69,38 +88,40 @@ function card(item,i) {
   const name = (level===1 && item.subject) || item.name || item.title || item.topic || 'Untitled';
   const id = (level===3 && (item.scheduleId || item.childId || item.child_id)) || item._id || item.id || item.batch_id;
   const videoId = item.videoDetails?.id || item.videoDetails?._id || item.videoId || item.video_id;
-  const node = el((level===3 && !videoId) || !id ? 'article' : 'a','','card');
+  const lecture = nt ? level>0 && !item.folder : level===3;
+  const node = el((lecture && !videoId) || !id ? 'article' : 'a','','card');
   let detail,fields;
   if (level===0) {
-    const box = imageBox(item.photo || item.imageUrl,'PW');
+    const box = imageBox(item.photo || item.imageUrl,nt?'NT':'PW');
     box.append(el('em',item.amount === 0 || item.amount === '0' ? 'Free' : 'Free to browse','free'));
     node.append(box);
-    detail = [item.exam || 'General',item.language || 'Language unspecified'].join(' · ');
+    detail = [item.exam || 'General',item.language].filter(Boolean).join(' · ');
     fields = {batch_id:id,name};
-  } else if (level===1) {
+  } else if (!lecture && level===1) {
     node.append(imageBox(item.imageId || item.icon,name.slice(0,2).toUpperCase(),true));
     detail = (item.lectureCount ?? '—')+' lectures · '+(item.tagCount ?? item.chapterCount ?? '—')+' chapters';
     fields = {batch_id:batch,subject_id:id,batch_name:title,name};
-  } else if (level===2) {
+  } else if (!lecture) {
     node.append(el('div',String(i+1).padStart(2,'0'),'icon'));
-    detail = (item.videos ?? item.lectureVideos ?? '—')+' videos · '+(item.notes ?? 0)+' notes';
-    fields = {batch_id:batch,subject_id:subject,topic_id:id,batch_name:get('batch_name'),subject_name:title,name};
+    detail = nt ? item.lectureCount+' lectures' : (item.videos ?? item.lectureVideos ?? '—')+' videos · '+(item.notes ?? 0)+' notes';
+    fields = {batch_id:batch,subject_id:subject,topic_id:id,batch_name:get('batch_name'),subject_name:level===3?get('subject_name'):title,name};
   } else {
     const box = imageBox(item.videoDetails?.image || item.thumbnail,'Lecture '+(i+1));
     box.append(el('em',duration(item.duration || item.videoDetails?.duration)));
     node.append(box);
-    detail = 'Lecture '+String(i+1).padStart(2,'0');
+    detail = nt && !videoId ? 'Playback unavailable' : 'Lecture '+String(i+1).padStart(2,'0');
   }
   const info = el('div',detail,'info');
-  if (level===3 && id && videoId) {
+  if (lecture && id && videoId) {
     const image = item.videoDetails?.image || item.thumbnail;
     node.href = '/player?' + new URLSearchParams({
-      batch_id:batch,subject_id:subject,child_id:id,video_id:videoId,title:name,
+      ...source,...(nt?{folder_id:topic || subject || 0}:{}),
+      batch_id:batch,subject_id:subject || (nt ? '0' : subject),child_id:id,video_id:videoId,title:name,
       image:typeof image==='string' ? image : ''
     });
     info.append(el('span','▶'));
   } else if (fields && id) {
-    node.href = route(level+1,fields);
+    node.href = route(Math.min(level+1,3),fields);
     info.append(el('span','→'));
   }
   node.append(el('h2',name),info);
@@ -125,10 +146,22 @@ async function load() {
   grid.setAttribute('aria-busy','true');
   grid.replaceChildren(...Array.from({length:6},()=>el('div','','skeleton')));
   try {
-    const response = await fetch('/api/pw/'+endpoint);
+    const ntUrl = level ? '/api/all-content?' + new URLSearchParams({
+      source:'nt',bid:batch,folder_id:topic || subject || '0'
+    }) : '/api/all-courses?source=nt';
+    const response = await fetch(nt ? ntUrl : '/api/pw/'+endpoint);
     if (!response.ok) throw Error();
     const payload = await response.json();
-    const rows = [payload.batches,payload.data?.subjects,payload.data,payload.data][level];
+    if(nt && !level && Array.isArray(payload.batches)){
+      const matches=payload.batches.filter(x=>{
+        const text=(x.name+' '+x.exam+' '+(x.language||'')).toLowerCase();
+        return text.includes(get('search').trim().toLowerCase()) && text.includes(get('filter').toLowerCase());
+      });
+      payload.total=matches.length;
+      payload.totalPages=Math.ceil(matches.length/limit);
+      payload.batches=matches.slice((page-1)*limit,page*limit);
+    }
+    const rows = nt && level ? payload.data : [payload.batches,payload.data?.subjects,payload.data,payload.data][level];
     if (payload.success===false || !Array.isArray(rows)) throw Error();
     grid.replaceChildren(...rows.map(card));
     const total = level===0 ? payload.total ?? rows.length : rows.length;
@@ -139,7 +172,7 @@ async function load() {
       if (page>1) link(footer,'← Previous','/batches?'+query(page-1));
       if (rows.length) footer.append(el('strong','Page '+page+(payload.totalPages?' of '+payload.totalPages:'')));
       if (payload.hasMore ?? (page*limit<total)) link(footer,'Next →','/batches?'+query(page+1));
-      if (!rows.length) link(footer,'Reset filters','/batches');
+      if (!rows.length) link(footer,'Reset filters',start);
     }
   } catch {
     grid.replaceChildren();

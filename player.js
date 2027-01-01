@@ -1,15 +1,20 @@
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const [bid,sid,childId,vid,title,image] = ['batch_id','subject_id','child_id','video_id','title','image'].map(k=>params.get(k));
+const nt = params.get('source')==='nt';
+if(nt){
+  $('small').textContent='Next Toppers / Lecture';
+  $('#back').href='/batches?source=nt';
+}
 $('h1').textContent = title || 'Lecture';
 document.title = $('h1').textContent+' · FreeBatchPro';
-if (document.referrer.startsWith(location.origin+'/chapters')) {
+if (['/chapters','/subject','/batch'].some(path=>document.referrer.startsWith(location.origin+path+'?'))) {
   $('#back').href = document.referrer;
   $('#back').textContent = '← Lectures';
   $('#back').onclick = e=>{if(history.length>1){e.preventDefault();history.back()}};
 }
 
-const key = 'fbp:resume:'+childId;
+const key = 'fbp:resume:'+(nt?'nt:'+bid+':':'')+childId;
 let position=0, wanted=false, muted=false, current, sources=[];
 try { position=Math.max(0,Number(localStorage.getItem(key))||0); } catch {}
 function save(){
@@ -237,6 +242,10 @@ async function resolve(){
   $('#message').textContent='Connecting…';
   try{
     const query=new URLSearchParams({bid,sid,childId,vid,type:'vod'});
+    if(nt){
+      query.set('source','nt');
+      query.set('folder_id',params.get('folder_id') || sid);
+    }
     const response=await fetch('/api/resolve-stream?'+query,{cache:'no-store',signal:AbortSignal.timeout(28000)});
     if(response.ok)sources=candidates(await response.json());
   }catch{sources=[]}
