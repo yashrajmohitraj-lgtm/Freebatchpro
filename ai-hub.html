@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Study Hub · FreeBatchPro</title>
+<link rel="stylesheet" href="/css/ai-hub.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha384-Yv5O+t3uE3hunW8uyrbpPW3iw6/5/Y7HitWJBLgqfMoA36NogMmy+8wWZMpn3HWc" crossorigin="anonymous"></script>
+<script defer src="/js/ai-hub.js"></script>
+</head>
+<body>
+<header><a href="/">FreeBatch<b>Pro</b></a><button id="theme">Dark mode</button></header>
+<main>
+<div class="intro"><small>✦ &nbsp; FREEBATCHPRO</small><h1>AI Study Hub</h1></div>
+<nav aria-label="Study tools"></nav>
+<div class="layout">
+<section class="panel"><h2 id="heading"></h2>
+<form><div id="fields"></div>
+<p class="hint">Your input and optional photo go to Google Gemini. Leave out personal details. Verify answers with your textbook.</p>
+<button id="generate" class="primary"></button>
+<p role="status"></p></form></section>
+<section class="panel" id="result" aria-label="Study output" tabindex="-1"></section>
+</div>
+</main>
+</body></html>

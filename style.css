@@ -920,3 +920,10 @@ footer { margin-bottom:22px; padding-bottom:28px !important; }
 @keyframes redirectLoad { from { transform:translateX(-110%); } to { transform:translateX(170%); } }
 @keyframes redirectFade { from { opacity:0; } to { opacity:1; } }
 @media(max-width:420px) { .redirect-card{padding:24px 16px 18px;} .plat-mini{gap:4px;} .mini-btn{width:30px;height:30px;} footer{padding-bottom:34px !important;} }
+
+.hub-entry{display:inline-flex;align-items:center;font-weight:800;padding:6px 12px;color:#111;background:#f4b82b;border:2px solid #111;border-radius:24px;font-size:14px}
+@media(max-width:600px){
+ .nav-pill:has(.hub-entry){flex-wrap:wrap;border-radius:22px!important;justify-content:center}
+ .nav-act:has(.hub-entry){flex-wrap:wrap;justify-content:center;flex-shrink:1}
+ .hub-entry{font-size:12px;padding:6px 8px}
+}
