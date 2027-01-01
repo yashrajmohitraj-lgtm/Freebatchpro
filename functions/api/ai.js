@@ -55,7 +55,14 @@ export async function onRequest(context){
    }
    if(res.status===429)return fail(429,'Gemini quota reached. Wait a minute and retry. Daily limits may take longer to reset.');
    if([401,403].includes(res.status))return fail(503,'Gemini access denied. Ask the site owner to check the API key and model access.');
-   if(!res.ok)return fail(502,'Gemini could not process this request. Check the input or retry later.');
+   if(!res.ok){
+     const detail=(await res.json().catch(()=>null))?.error;
+     const reason=detail?.details?.find(item=>item.reason)?.reason;
+     if(reason==='API_KEY_INVALID'||/API key/i.test(detail?.message||''))return fail(503,'Google rejected the API key. The site owner must replace it.');
+     if(res.status===404)return fail(503,'The selected Gemini models are unavailable for this project.');
+     if(/location/i.test(detail?.message||''))return fail(503,'Gemini is unavailable in this region.');
+     return fail(502,'Gemini returned HTTP '+res.status+'. Check your input or retry later.');
+   }
    const result=await res.json();
    const answer=result.candidates?.[0]?.content?.parts?.find(p=>p.text&&!p.thought)?.text;
    if(!answer)return fail(422,'No answer returned. Try rephrasing your question.');
