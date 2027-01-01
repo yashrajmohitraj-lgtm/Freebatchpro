@@ -32,7 +32,7 @@ const SITE_CONFIG = {
 };
 
 const PLATFORMS = [
-  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "Open PW study resources directly on the external platform.", logo: "logos/1797686602311.png", url: "/pw/", isNew: false, lectures: [], notes: [] },
+  { id: "pw", name: "PW", short: "PW", color: "#111111", cats: ["JEE / NEET", "Class 9–12", "Boards & Foundation"], desc: "Browse PW batches, subjects and chapters.", logo: "logos/1797686602311.png", url: "/batches", isNew: false, lectures: [], notes: [] },
   { id: "nexttoppers", name: "Next Toppers", short: "NT", color: "#0D9488", cats: ["Class 9–12", "Boards & Foundation"], desc: "Open Next Toppers board and foundation resources directly.", logo: "logos/1797686366339.png", url: "/nt/", isNew: false, lectures: [], notes: [] },
   { id: "adda247", name: "Adda247", short: "A24", color: "#DC2626", cats: ["Govt Exams"], desc: "Open Adda247 banking, SSC and government exam resources directly.", logo: "logos/1797601242919.png", url: "/adda247/", isNew: false, lectures: [], notes: [] },
   { id: "selectionway", name: "Selection Way", short: "SW", color: "#0284C7", cats: ["Govt Exams"], desc: "Open Selection Way government and SSC exam resources directly.", logo: "logos/1797686492536.png", url: "/selectionway/", isNew: false, lectures: [], notes: [] },
