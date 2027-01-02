@@ -28,7 +28,7 @@ function el(tag,text='',cls='') {
 function link(parent,text,href) {
   const a = el('a',text);
   a.href = href;
-  if(debug && href!=='/')a.searchParams.set('debug','1');
+  if(debug && href!=='/'){const target=new URL(a.href);target.searchParams.set('debug','1');a.href=target.href;}
   parent.append(a);
 }
 function route(depth,fields) {
