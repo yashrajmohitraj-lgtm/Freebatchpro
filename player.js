@@ -54,7 +54,12 @@ function library(src){
   if(!scripts.has(src))scripts.set(src,new Promise((resolve,reject)=>{
     const script=document.createElement('script');
     script.src=src;
-    script.onerror=()=>{scripts.delete(src);reject(Error())};
+    const started=performance.now();
+    script.onerror=()=>{
+      trace(new URL(src).pathname.split('/').pop(),'script load failed',started);
+      scripts.delete(src);
+      reject(Error());
+    };
     if(src.endsWith('/iframe_api'))window.onYouTubeIframeAPIReady=resolve;
     else script.onload=resolve;
     document.head.append(script);
