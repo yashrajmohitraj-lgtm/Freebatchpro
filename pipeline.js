@@ -22,6 +22,7 @@ export async function requestJSON(step,url,options){
     const data=await response.json();
     const timing=response.headers.get('X-Pipeline');
     trace(step,response.status,start,[timing && 'origin HTTP@ms '+timing,data?.reason].filter(Boolean).join(' · '));
+    if(debug && step==='resolve-stream')trace('Resolver body',response.status,start,safeJSON(data));
     if(!response.ok)return null;
     return data;
   }catch(e){
@@ -43,4 +44,21 @@ if(debug){
       trace(kind,e.responseStatus||'opaque',performance.now()-e.duration);
     }
   }).observe({type:'resource',buffered:true});
+}
+
+export function safeJSON(value){
+  return JSON.stringify(value,(k,v)=>{
+    if(/token|secret|password|authorization|cookie|signature|api_key/i.test(k))return '[redacted]';
+    if(typeof v==='string')return v.replace(/Bearer\s+\S+/gi,'[redacted]').replace(/(https?:\/\/[^?\s]+)\?[^\s]+/gi,(all,url)=>url.includes('youtube.com/watch')?url+'?v='+new URL(all).searchParams.get('v'):url+'?[redacted]');
+    return v;
+  }).slice(0,2500);
+}
+
+export function scheduleId(item){
+  return [item._id,item.scheduleId,item.childId,item.child_id,item.id]
+    .find(id=>typeof id==='string' && /^[a-f0-9]{24}$/i.test(id)) || '';
+}
+export function directMedia(item){
+  if(!item || [true,1,'1'].includes(item.isLocked) || [true,1,'1'].includes(item.isDRM))return [];
+  return [item.url,item.videoDetails?.videoUrl].filter(url=>typeof url==='string' && /^https:\/\//i.test(url));
 }

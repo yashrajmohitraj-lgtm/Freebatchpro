@@ -1,4 +1,4 @@
-import {trace,requestJSON} from './pipeline.js';
+import {trace,requestJSON,safeJSON,debug,scheduleId,directMedia} from './pipeline.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const [bid,sid,childId,vid,title,image] = ['batch_id','subject_id','child_id','video_id','title','image'].map(k=>params.get(k));
@@ -15,7 +15,8 @@ if (['/chapters','/subject','/batch'].some(path=>document.referrer.startsWith(lo
   $('#back').onclick = e=>{if(history.length>1){e.preventDefault();history.back()}};
 }
 
-const key = 'fbp:resume:'+(nt?'nt:'+bid+':':'')+childId;
+const topic=params.get('topic_id');
+const key = 'fbp:resume:'+(nt?'nt:'+bid+':':'')+(childId || [bid,sid,topic,params.get('position')].join(':'));
 let position=0, wanted=false, muted=false, current, sources=[];
 try { position=Math.max(0,Number(localStorage.getItem(key))||0); } catch {}
 function save(){
@@ -231,6 +232,11 @@ function next(previous,reason='failed'){
   $('#controls').hidden=$('#quality').hidden=true;
   $('#quality').onchange=null;
   const url=sources.shift();
+  if(!url && fallbackPending){
+    fallbackPending=false;
+    loadDirect();
+    return;
+  }
   if(!url){
     playing(false);
     $('#message').textContent='Lecture unavailable. Try resolving it again.';
@@ -238,31 +244,54 @@ function next(previous,reason='failed'){
     return;
   }
   const started=performance.now();
+  if(debug)trace('Chosen URL','candidate',started,safeJSON(url));
   const kind=url.startsWith('yt:')?'YouTube':new URL(url).pathname.match(/\.(m3u8|mpd|mp4)$/i)?.[1]||'media';
   const c=current={progress:started,started,kind};
   trace(kind,'loading',started,sources.length+' backups');
   $('#message').textContent='Loading lecture…';
   (url.startsWith('yt:')?youtube(c,url.slice(3)):media(c,url)).catch(()=>next(c));
 }
+let fallbackPending=false;
+const tried=new Set();
+async function loadDirect(){
+  $('#message').textContent='Connecting…';
+  const url='/api/pw/radha/v2/batches/'+encodeURIComponent(bid)+'/subject/'+encodeURIComponent(sid)+
+    '/contents?'+new URLSearchParams({tag:topic,contentType:'videos',page:1,limit:1000});
+  const data=await requestJSON('Contents fallback',url,{cache:'no-store',signal:AbortSignal.timeout(96000)});
+  const rows=Array.isArray(data?.data)?data.data:[];
+  const row=childId ? rows.find(r=>scheduleId(r)===childId) : rows[Number(params.get('position'))];
+  if(row && (childId || (row.name||row.title||row.topic)===title)){
+    sources=candidates(directMedia(row)).filter(url=>!tried.has(url));
+  }
+  if(debug)trace('Direct candidates',sources.length,0,safeJSON(sources));
+  next(current);
+}
+
 async function resolve(){
   $('#retry').hidden=true;
-  trace('Schedule',/_lec_\d*$/i.test(childId)?'fallback':'received',0,vid?'video ID present':'empty video ID');
-  if(!bid || !sid || !childId || (nt && !vid)){
-    $('#message').textContent='Missing lecture details. Open a lecture from Batches.';
+  tried.clear();
+  sources=[];
+  const directOnly=!nt && !childId && topic && /^\d+$/.test(params.get('position')||'');
+  const valid=nt ? /^\d+$/.test(childId) : !!scheduleId({_id:childId});
+  if(debug)trace('IDs','input',0,safeJSON({childId,videoId:vid}));
+  trace('Schedule',valid?'valid':directOnly?'direct':'invalid');
+  if(!bid || !sid || (!valid && !directOnly)){
+    $('#message').textContent='Lecture not available';
     return;
   }
   $('#message').textContent='Connecting…';
-  try{
-    const query=new URLSearchParams({bid,sid,childId,vid:vid||'',type:'vod'});
-    if(nt){
-      query.set('source','nt');
-      query.set('folder_id',params.get('folder_id') || sid);
-    }
-    const result=await requestJSON('resolve-stream','/api/resolve-stream?'+query,
-      {cache:'no-store',signal:AbortSignal.timeout(30000)});
-    sources=candidates(result);
-    trace('Candidates',sources.length);
-  }catch{sources=[]}
+  fallbackPending=!!(!nt && topic && !directOnly);
+  if(directOnly)return loadDirect();
+  const query=new URLSearchParams({bid,sid,childId,vid:vid||(nt?childId:''),type:'vod'});
+  if(!nt && topic)query.set('topic_id',topic);
+  if(nt)query.set('folder_id',params.get('folder_id')||sid);
+  const endpoint=nt?'/api/nt/resolve-stream':'/api/resolve-stream';
+  const result=await requestJSON('resolve-stream',endpoint+'?'+query,
+    {cache:'no-store',signal:AbortSignal.timeout(topic?120000:30000)});
+  if(!result || result.source==='contents')fallbackPending=false;
+  sources=candidates(result);
+  for(const url of sources)tried.add(url);
+  if(debug)trace('Candidates',sources.length,0,safeJSON(sources));
   next(current);
 }
 $('#retry').onclick=resolve;

@@ -1,4 +1,4 @@
-import {debug,trace,requestJSON} from './pipeline.js';
+import {debug,trace,requestJSON,scheduleId,directMedia} from './pipeline.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const get = key => params.get(key) || '';
@@ -90,10 +90,11 @@ function duration(value) {
 }
 function card(item,i) {
   const name = (level===1 && item.subject) || item.name || item.title || item.topic || 'Untitled';
-  const id = (level===3 && (item.scheduleId || item.childId || item.child_id)) || item._id || item.id || item.batch_id;
+  const id = !nt && level===3 ? scheduleId(item) : item._id || item.id || item.batch_id;
   const videoId = item.videoDetails?.id || item.videoDetails?._id || item.videoDetails?.video_id || item.videoId || item.video_id;
   const lecture = nt ? level>0 && !item.folder : level===3;
-  const node = el((lecture && nt && !videoId) || !id ? 'article' : 'a','','card');
+  const playable=lecture && (nt ? id && videoId : id || directMedia(item).length);
+  const node = el((lecture ? playable : id) ? 'a' : 'article','','card');
   let detail,fields;
   if (level===0) {
     const box = imageBox(item.photo || item.imageUrl,nt?'NT':'PW');
@@ -113,13 +114,13 @@ function card(item,i) {
     const box = imageBox(item.videoDetails?.image || item.thumbnail,'Lecture '+(i+1));
     box.append(el('em',duration(item.duration || item.videoDetails?.duration)));
     node.append(box);
-    detail = nt && !videoId ? 'Playback unavailable' : 'Lecture '+String(i+1).padStart(2,'0');
+    detail = !playable ? 'Lecture not available' : 'Lecture '+String(i+1).padStart(2,'0');
   }
   const info = el('div',detail,'info');
-  if (lecture && id && (!nt || videoId)) {
+  if (playable) {
     const image = item.videoDetails?.image || item.thumbnail;
     node.href = '/player?' + new URLSearchParams({
-      ...source,...debugParams,...(nt?{folder_id:topic || subject || 0}:{}),
+      ...source,...debugParams,...(nt?{folder_id:topic || subject || 0}:{topic_id:topic,position:i}),
       batch_id:batch,subject_id:subject || (nt ? '0' : subject),child_id:id,video_id:videoId || '',title:name,
       image:typeof image==='string' ? image : ''
     });
@@ -150,9 +151,9 @@ async function load() {
   grid.setAttribute('aria-busy','true');
   grid.replaceChildren(...Array.from({length:6},()=>el('div','','skeleton')));
   try {
-    const ntUrl = level ? '/api/all-content?' + new URLSearchParams({
+    const ntUrl = level ? '/api/nt/all-content?' + new URLSearchParams({
       source:'nt',bid:batch,folder_id:topic || subject || '0'
-    }) : '/api/all-courses?source=nt';
+    }) : '/api/nt/all-courses?source=nt';
     const payload = await requestJSON(platform+' '+labels[level],nt ? ntUrl : '/api/pw/'+endpoint);
     if(!payload)throw Error();
     if(nt && !level && Array.isArray(payload.batches)){
@@ -167,7 +168,7 @@ async function load() {
     const rows = nt && level ? payload.data : [payload.batches,payload.data?.subjects,payload.data,payload.data][level];
     if (payload.success===false || !Array.isArray(rows)) throw Error();
     if(!nt && level===3){
-      const fallback=rows.filter(row=>/_lec_\d*$/i.test(row._id));
+      const fallback=rows.filter(row=>/_(?:lec|hw)_/i.test(row._id));
       trace('Schedule IDs',fallback.length?'fallback':'real',0,fallback.length+' synthetic / '+rows.length);
     }
     grid.replaceChildren(...rows.map(card));
