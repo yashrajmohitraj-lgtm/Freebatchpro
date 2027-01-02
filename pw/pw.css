@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #17223c; background: #faf9f6 }
+main { width: min(92%, 54rem); margin: 3rem auto; overflow-wrap: anywhere }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.2 }
+h2 { margin: 2rem 0 .6rem; font-size: 1.15rem }
+a { color: #18243c; font-weight: 600; text-underline-offset: .2em }
+ul { display: grid; gap: .6rem; padding: 0; list-style: none }
+#subjects { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)) }
+li, .error { padding: 1rem; border-radius: .75rem; background: white; border: 1px solid #e9e5dc }
+.error { color: #921c28; background: #fff2f1; border-color: #f7b4b4 }
+video { width: 100%; aspect-ratio: 16/9; background: black; border-radius: .75rem }
+
+nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: .95rem }
+nav a { text-decoration: none; font-weight: 750 }
+nav span { background: #f4b82b; padding: .2rem .35rem; border-radius: .4rem }
+#subjects li { font-weight: 650; border-left: 5px solid #f4b82b }
+#subjects li:nth-child(2) { border-left-color: #13845b }
+#subjects li:nth-child(3) { border-left-color: #496ccb }
+#practice p { margin: .3rem 0 1rem; color: #555961 }
+summary { cursor: pointer; font-weight: 600 }
+[hidden] { display: none !important }
+@media (max-width: 540px) {
+  main { margin: 1.25rem auto }
+  nav { font-size: .85rem }
+  h2 { margin-top: 1.4rem }
+  li, .error { padding: .7rem }
+}
