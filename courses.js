@@ -1,8 +1,10 @@
+import {debug,trace,requestJSON} from './pipeline.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const get = key => params.get(key) || '';
 const nt = get('source') === 'nt';
 const source = nt ? {source:'nt'} : {};
+const debugParams=debug?{debug:'1'}:{};
 const platform = nt ? 'Next Toppers' : 'PW';
 const start = nt ? '/batches?source=nt' : '/batches';
 const level = ['batches','batch','subject','chapters'].indexOf(location.pathname.split('/')[1].replace(/\.html$/, ''));
@@ -11,7 +13,7 @@ const [batch, subject, topic] = ['batch_id','subject_id','topic_id'].map(get);
 const title = get('name') || labels[level];
 const page = Math.max(1, parseInt(get('page'),10) || 1);
 const limit = Math.min(100, Math.max(1, parseInt(get('limit'),10) || 12));
-const query = n => new URLSearchParams({...source,page:n,limit,search:get('search'),filter:get('filter')});
+const query = n => new URLSearchParams({...source,...debugParams,page:n,limit,search:get('search'),filter:get('filter')});
 const listUrl = '/batches?' + query(page);
 const grid = $('section');
 const status = $('[role=status]');
@@ -26,6 +28,7 @@ function el(tag,text='',cls='') {
 function link(parent,text,href) {
   const a = el('a',text);
   a.href = href;
+  if(debug && href!=='/')a.searchParams.set('debug','1');
   parent.append(a);
 }
 function route(depth,fields) {
@@ -43,6 +46,7 @@ $('h1').textContent = level ? title : 'Explore batches';
 document.title = (level ? title : platform+' Batches') + ' · FreeBatchPro';
 if (!level) {
   form.hidden = false;
+  if(debug)form.append(Object.assign(el('input'),{type:'hidden',name:'debug',value:'1'}));
   const tabs = el('div','','platforms');
   link(tabs,'PW','/batches');
   link(tabs,'Next Toppers','/batches?source=nt');
@@ -58,7 +62,7 @@ if (!level) {
     for(const exam of ['Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12','NEET','JEE'])
       $('select').add(new Option(exam,exam));
   }
-  $('input').value = get('search');
+  $('input[name=search]').value = get('search');
   $('select').value = get('filter');
   $('select').onchange = () => form.requestSubmit();
 }
@@ -87,9 +91,9 @@ function duration(value) {
 function card(item,i) {
   const name = (level===1 && item.subject) || item.name || item.title || item.topic || 'Untitled';
   const id = (level===3 && (item.scheduleId || item.childId || item.child_id)) || item._id || item.id || item.batch_id;
-  const videoId = item.videoDetails?.id || item.videoDetails?._id || item.videoId || item.video_id;
+  const videoId = item.videoDetails?.id || item.videoDetails?._id || item.videoDetails?.video_id || item.videoId || item.video_id;
   const lecture = nt ? level>0 && !item.folder : level===3;
-  const node = el((lecture && !videoId) || !id ? 'article' : 'a','','card');
+  const node = el((lecture && nt && !videoId) || !id ? 'article' : 'a','','card');
   let detail,fields;
   if (level===0) {
     const box = imageBox(item.photo || item.imageUrl,nt?'NT':'PW');
@@ -112,11 +116,11 @@ function card(item,i) {
     detail = nt && !videoId ? 'Playback unavailable' : 'Lecture '+String(i+1).padStart(2,'0');
   }
   const info = el('div',detail,'info');
-  if (lecture && id && videoId) {
+  if (lecture && id && (!nt || videoId)) {
     const image = item.videoDetails?.image || item.thumbnail;
     node.href = '/player?' + new URLSearchParams({
-      ...source,...(nt?{folder_id:topic || subject || 0}:{}),
-      batch_id:batch,subject_id:subject || (nt ? '0' : subject),child_id:id,video_id:videoId,title:name,
+      ...source,...debugParams,...(nt?{folder_id:topic || subject || 0}:{}),
+      batch_id:batch,subject_id:subject || (nt ? '0' : subject),child_id:id,video_id:videoId || '',title:name,
       image:typeof image==='string' ? image : ''
     });
     info.append(el('span','▶'));
@@ -136,7 +140,7 @@ async function load() {
   }
   const path = '/batches/'+batch+'/subject/'+subject;
   const endpoint = [
-    'get-Batches.json?'+query(page),
+    'get-Batches.json?'+new URLSearchParams({page,limit,search:get('search'),filter:get('filter')}),
     'radha/v3/batches/'+batch+'/details',
     'radha/v1'+path+'/topics?page=1&limit=100',
     'radha/v2'+path+'/contents?tag='+topic+'&contentType=videos&page=1&limit=1000'
@@ -149,9 +153,8 @@ async function load() {
     const ntUrl = level ? '/api/all-content?' + new URLSearchParams({
       source:'nt',bid:batch,folder_id:topic || subject || '0'
     }) : '/api/all-courses?source=nt';
-    const response = await fetch(nt ? ntUrl : '/api/pw/'+endpoint);
-    if (!response.ok) throw Error();
-    const payload = await response.json();
+    const payload = await requestJSON(platform+' '+labels[level],nt ? ntUrl : '/api/pw/'+endpoint);
+    if(!payload)throw Error();
     if(nt && !level && Array.isArray(payload.batches)){
       const matches=payload.batches.filter(x=>{
         const text=(x.name+' '+x.exam+' '+(x.language||'')).toLowerCase();
@@ -163,6 +166,10 @@ async function load() {
     }
     const rows = nt && level ? payload.data : [payload.batches,payload.data?.subjects,payload.data,payload.data][level];
     if (payload.success===false || !Array.isArray(rows)) throw Error();
+    if(!nt && level===3){
+      const fallback=rows.filter(row=>/_lec_\d*$/i.test(row._id));
+      trace('Schedule IDs',fallback.length?'fallback':'real',0,fallback.length+' synthetic / '+rows.length);
+    }
     grid.replaceChildren(...rows.map(card));
     const total = level===0 ? payload.total ?? rows.length : rows.length;
     status.textContent = rows.length ? Number(total).toLocaleString('en-IN')+' '+labels[level].toLowerCase()

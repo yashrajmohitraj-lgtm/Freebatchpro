@@ -1,3 +1,4 @@
+import {trace,requestJSON} from './pipeline.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const [bid,sid,childId,vid,title,image] = ['batch_id','subject_id','child_id','video_id','title','image'].map(k=>params.get(k));
@@ -106,6 +107,7 @@ function toggle(value=!wanted){
 }
 function ready(c){
   if(current!==c || c.ready)return;
+  trace(c.kind,'ready',c.started,c.video?'readyState '+c.video.readyState:'iframe ready');
   c.ready=true;
   c.progress=performance.now();
   c.duration=(c.yt?c.yt.getDuration():c.video.duration)||0;
@@ -137,7 +139,7 @@ function tick(){
     $('input').max=Number.isFinite(c.duration)?c.duration:0;
     if(!$('input').matches(':active'))$('input').value=time;
   }
-  if((!c.ready || wanted) && performance.now()-c.progress>=12000)next(c);
+  if((!c.ready || wanted) && performance.now()-c.progress>=12000)next(c,'stalled');
 }
 setInterval(tick,250);
 setInterval(()=>{if(wanted)save()},3000);
@@ -153,7 +155,7 @@ async function youtube(c,id){
     videoId:id,playerVars:{playsinline:1,start:Math.floor(position),origin:location.origin},
     events:{
       onReady:()=>ready(c),
-      onError:()=>next(c),
+      onError:e=>next(c,'YouTube '+e.data),
       onAutoplayBlocked:()=>{if(c===current)playing(false)},
       onStateChange:({data})=>{
         if(c!==current)return;
@@ -175,7 +177,7 @@ async function media(c,url){
   v.onplay=()=>{if(c===current){c.ended=false;playing(true)}};
   v.onpause=()=>{if(c===current && !v.error && !v.ended){playing(false);save()}};
   v.onended=()=>ended(c);
-  v.onerror=()=>next(c);
+  v.onerror=()=>next(c,'media error '+v.error?.code);
   v.onclick=()=>toggle();
   const path=new URL(url).pathname.toLowerCase();
   if(path.endsWith('.m3u8')){
@@ -184,7 +186,7 @@ async function media(c,url){
     if(current!==c)return;
     if(window.Hls?.isSupported()){
       const h=c.hls=new Hls();
-      h.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)next(c)});
+      h.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)next(c,e.details)});
       h.on(Hls.Events.MANIFEST_PARSED,()=>{
         if(current!==c)return;
         const q=$('#quality');
@@ -206,10 +208,11 @@ async function media(c,url){
   } else v.src=url;
 }
 
-function next(previous){
+function next(previous,reason='failed'){
   if(previous!==current)return;
   current=null;
   if(previous){
+    trace(previous.kind,reason,previous.started);
     previous.hls?.destroy();
     previous.dash?.reset();
     previous.yt?.destroy();
@@ -229,25 +232,31 @@ function next(previous){
     $('#retry').hidden=false;
     return;
   }
-  const c=current={progress:performance.now()};
+  const started=performance.now();
+  const kind=url.startsWith('yt:')?'YouTube':new URL(url).pathname.match(/\.(m3u8|mpd|mp4)$/i)?.[1]||'media';
+  const c=current={progress:started,started,kind};
+  trace(kind,'loading',started,sources.length+' backups');
   $('#message').textContent='Loading lecture…';
   (url.startsWith('yt:')?youtube(c,url.slice(3)):media(c,url)).catch(()=>next(c));
 }
 async function resolve(){
   $('#retry').hidden=true;
-  if(![bid,sid,childId,vid].every(Boolean)){
+  trace('Schedule',/_lec_\d*$/i.test(childId)?'fallback':'received',0,vid?'video ID present':'empty video ID');
+  if(!bid || !sid || !childId || (nt && !vid)){
     $('#message').textContent='Missing lecture details. Open a lecture from Batches.';
     return;
   }
   $('#message').textContent='Connecting…';
   try{
-    const query=new URLSearchParams({bid,sid,childId,vid,type:'vod'});
+    const query=new URLSearchParams({bid,sid,childId,vid:vid||'',type:'vod'});
     if(nt){
       query.set('source','nt');
       query.set('folder_id',params.get('folder_id') || sid);
     }
-    const response=await fetch('/api/resolve-stream?'+query,{cache:'no-store',signal:AbortSignal.timeout(28000)});
-    if(response.ok)sources=candidates(await response.json());
+    const result=await requestJSON('resolve-stream','/api/resolve-stream?'+query,
+      {cache:'no-store',signal:AbortSignal.timeout(30000)});
+    sources=candidates(result);
+    trace('Candidates',sources.length);
   }catch{sources=[]}
   next(current);
 }
