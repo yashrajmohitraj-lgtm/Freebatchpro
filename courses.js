@@ -1,3 +1,4 @@
+import {nativeSources} from './media-sources.js';
 import {debug,trace,requestJSON,scheduleId,directMedia} from './pipeline.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
@@ -70,7 +71,7 @@ if (!level) {
 function imageBox(source,fallback,icon=false) {
   const box = el('div',fallback,icon ? 'icon' : 'cover');
   const url = source?.baseUrl ? source.baseUrl + source.key : source;
-  if (typeof url === 'string' && /^https:\/\//i.test(url)) {
+  if (typeof url === 'string' && nativeSources(url).length) {
     const img = new Image();
     img.alt = '';
     img.loading = 'lazy';
@@ -93,7 +94,8 @@ function card(item,i) {
   const id = !nt && level===3 ? scheduleId(item) : item._id || item.id || item.batch_id;
   const videoId = item.videoDetails?.id || item.videoDetails?._id || item.videoDetails?.video_id || item.videoId || item.video_id;
   const lecture = nt ? level>0 && !item.folder : level===3;
-  const playable=lecture && (nt ? id && videoId : id || directMedia(item).length);
+  const locked=lecture && (nt ? !videoId : [true,1,'1'].includes(item.isLocked));
+  const playable=lecture && !locked && (nt ? id && videoId : id || directMedia(item).length);
   const node = el((lecture ? playable : id) ? 'a' : 'article','','card');
   let detail,fields;
   if (level===0) {
@@ -114,15 +116,15 @@ function card(item,i) {
     const box = imageBox(item.videoDetails?.image || item.thumbnail,'Lecture '+(i+1));
     box.append(el('em',duration(item.duration || item.videoDetails?.duration)));
     node.append(box);
-    detail = !playable ? 'Lecture not available' : 'Lecture '+String(i+1).padStart(2,'0');
+    detail = locked ? 'Access restricted' : !playable ? 'Lecture not available' : 'Lecture '+String(i+1).padStart(2,'0');
   }
   const info = el('div',detail,'info');
   if (playable) {
     const image = item.videoDetails?.image || item.thumbnail;
     node.href = '/player?' + new URLSearchParams({
-      ...source,...debugParams,...(nt?{folder_id:topic || subject || 0}:{topic_id:topic,position:i}),
+      ...source,...debugParams,...(nt?{folder_id:topic || subject || 0}:{topic_id:topic,position:i,...(directMedia(item).length?{direct:1}:{})}),
       batch_id:batch,subject_id:subject || (nt ? '0' : subject),child_id:id,video_id:videoId || '',title:name,
-      image:typeof image==='string' ? image : ''
+      image:nativeSources(image)[0] || ''
     });
     info.append(el('span','▶'));
   } else if (fields && id) {

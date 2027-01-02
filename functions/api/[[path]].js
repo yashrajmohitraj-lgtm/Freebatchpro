@@ -1,3 +1,4 @@
+import {nativeSources} from '../../media-sources.js';
 const base = 'https://studybatchpro.ai.studio/api/';
 const cors = { 'Access-Control-Allow-Origin': '*' };
 
@@ -46,7 +47,7 @@ async function nextToppers(path, params, options, send) {
     if(!match)return fail(404,'Lecture not available',{},raw.status);
     if(!permitted(match.data))return fail(403,'Restricted lecture',{},raw.status);
     const d=match.data;
-    const direct=[d.file_url,d.youtubeId,d.videoUrl].filter(hasSource);
+    const direct=nativeSources([d.file_url,d.videoUrl]);
     if(direct.length)return Response.json({streamUrl:direct[0],fallbackUrls:direct.slice(1)});
     const playback=await send(ntBase+'play',{...options,body:JSON.stringify({
       course_id:id,content_id:String(match.entity_id),parent_course_id:'0',vdc_id:String(d.vdc_id||'')
@@ -60,7 +61,7 @@ async function nextToppers(path, params, options, send) {
       return fail(403,'NT playback denied',{},playback.status);
     const result={streamUrl:media.file_url||media.streamUrl||data.m3u8_url,
       playableUrl:media.playableUrl||media.url,m3u8Url:media.m3u8Url,
-      youtubeId:media.youtubeId,fallbackUrls:media.fallbackUrls};
+      fallbackUrls:media.fallbackUrls};
     if(!hasSource(result))return fail(502,'No NT playback URL',{},playback.status,body);
     return Response.json(result);
   }
@@ -120,12 +121,7 @@ function providerFetch(source,env){
     return send();
   };
 }
-function hasSource(value) {
-  if(typeof value==='string')return /^(https?:\/\/|\/[^/])\S+$/i.test(value.trim()) || /^[\w-]{11}$/.test(value.trim());
-  if(Array.isArray(value))return value.some(hasSource);
-  return value && typeof value==='object' &&
-    ['streamUrl','playableUrl','m3u8Url','url','youtubeId','fallbackUrls','data'].some(k=>hasSource(value[k]));
-}
+const hasSource=value=>nativeSources(value).length>0;
 
 function fail(status, error, extra = {}, upstreamStatus=null, body='') {
   return Response.json({ success: false, error, reason:error, upstreamStatus, upstreamBody:preview(body) }, {
@@ -157,7 +153,7 @@ async function mediaFallback(context,url){
   const contents=await response.json();
   const row=contents.data.find(x=>x._id===q.get('childId'));
   if(!row || [true,1,'1'].includes(row.isLocked) || [true,1,'1'].includes(row.isDRM))return null;
-  const urls=[row.url,row.videoDetails?.videoUrl].filter(x=>typeof x==='string' && /^https:\/\//i.test(x));
+  const urls=nativeSources([row.url,row.videoDetails?.videoUrl]);
   return urls.length?Response.json({success:true,streamUrl:urls[0],fallbackUrls:urls.slice(1),source:'contents'},
     {headers:{...cors,'Cache-Control':'no-store'}}):null;
 }
@@ -235,6 +231,10 @@ async function route({ request, waitUntil, env={}, fresh=false }) {
             !json?'Invalid upstream JSON':json.success===false?'Upstream rejected request':
             stream?'No playable candidates':'Missing contents data';
           return fail(code>=400?code:502,reason,{'X-Pipeline':timings.join(',')},code,body);
+        }
+        if(stream){
+          const [streamUrl,...fallbackUrls]=nativeSources(json);
+          json={success:true,streamUrl,fallbackUrls};
         }
         const headers=new Headers(upstream.headers);
         for(const name of ['content-length','content-encoding'])headers.delete(name);

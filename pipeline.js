@@ -1,3 +1,4 @@
+import {nativeSources} from './media-sources.js';
 export const debug = new URLSearchParams(location.search).get('debug')==='1';
 const key='fbp:pipeline:v1';
 let panel,lines=[];
@@ -49,7 +50,7 @@ if(debug){
 export function safeJSON(value){
   return JSON.stringify(value,(k,v)=>{
     if(/token|secret|password|authorization|cookie|signature|api_key/i.test(k))return '[redacted]';
-    if(typeof v==='string')return v.replace(/Bearer\s+\S+/gi,'[redacted]').replace(/(https?:\/\/[^?\s]+)\?[^\s]+/gi,(all,url)=>url.includes('youtube.com/watch')?url+'?v='+new URL(all).searchParams.get('v'):url+'?[redacted]');
+    if(typeof v==='string')return v.replace(/Bearer\s+\S+/gi,'[redacted]').replace(/(https?:\/\/[^?\s]+)\?[^\s]+/gi,(all,url)=>url+'?[redacted]');
     return v;
   }).slice(0,2500);
 }
@@ -60,5 +61,5 @@ export function scheduleId(item){
 }
 export function directMedia(item){
   if(!item || [true,1,'1'].includes(item.isLocked) || [true,1,'1'].includes(item.isDRM))return [];
-  return [item.url,item.videoDetails?.videoUrl].filter(url=>typeof url==='string' && /^https:\/\//i.test(url));
+  return nativeSources([item.url,item.videoDetails?.videoUrl],location.origin);
 }

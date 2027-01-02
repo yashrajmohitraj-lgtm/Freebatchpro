@@ -1,3 +1,4 @@
+import {nativeSources} from './media-sources.js';
 import {trace,requestJSON,safeJSON,debug,scheduleId,directMedia} from './pipeline.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
@@ -26,29 +27,7 @@ function save(){
   } catch {}
 }
 
-function candidates(json){
-  const urls=new Set();
-  function add(value){
-    if(Array.isArray(value)) return value.forEach(add);
-    if(value && typeof value==='object'){
-      for(const k of ['url','streamUrl','playableUrl','m3u8Url','fallbackUrls','youtubeId']) add(value[k]);
-      return;
-    }
-    if(typeof value!=='string')return;
-    value=value.trim();
-    if(/^[\w-]{11}$/.test(value)) return urls.add('yt:'+value);
-    let u;
-    try {u=new URL(value,location.origin)} catch {return}
-    if(u.protocol!=='https:' && u.origin!==location.origin)return;
-    const host=u.hostname.replace(/^(www|m|music)\./,'');
-    if(['youtube.com','youtube-nocookie.com','youtu.be'].includes(host)){
-      const id=host==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v')||u.pathname.split('/')[2];
-      if(id && /^[\w-]{11}$/.test(id))urls.add('yt:'+id);
-    } else if(/^https?:|^\//i.test(value))urls.add(u.href);
-  }
-  add(json?.data);add(json);
-  return [...urls];
-}
+const candidates = json=>nativeSources(json,location.origin);
 
 const scripts=new Map();
 function library(src){
@@ -61,8 +40,7 @@ function library(src){
       scripts.delete(src);
       reject(Error());
     };
-    if(src.endsWith('/iframe_api'))window.onYouTubeIframeAPIReady=resolve;
-    else script.onload=resolve;
+    script.onload=resolve;
     document.head.append(script);
   }));
   return scripts.get(src);
@@ -77,8 +55,7 @@ function seek(seconds){
   const c=current;
   if(!c?.ready)return;
   position=Math.max(0,Math.min(seconds,c.duration||Infinity));
-  if(c.yt)c.yt.seekTo(position,true);
-  else c.video.currentTime=position;
+  c.video.currentTime=position;
   save();
 }
 function settings(){
@@ -86,13 +63,9 @@ function settings(){
   if(!c?.ready)return;
   const speed=Number($('#speed').value);
   $('#mute').textContent=muted?'Unmute':'Mute';
-  if(c.yt){
-    muted?c.yt.mute():c.yt.unMute();
-    c.yt.setPlaybackRate(speed);
-  } else {
-    c.video.muted=muted;
-    c.video.playbackRate=speed;
-  }
+  c.video.muted=muted;
+  c.video.playbackRate=speed;
+
 }
 function playing(value){
   if(value!==wanted && current)current.progress=performance.now();
@@ -103,7 +76,6 @@ function toggle(value=!wanted){
   const c=current;
   if(!c?.ready)return;
   playing(value);
-  if(c.yt)return value?c.yt.playVideo():c.yt.pauseVideo();
   if(!value)return c.video.pause();
   c.video.play().catch(e=>{
     if(current!==c || e.name==='AbortError')return;
@@ -113,12 +85,12 @@ function toggle(value=!wanted){
 }
 function ready(c){
   if(current!==c || c.ready)return;
-  trace(c.kind,'ready',c.started,c.video?'readyState '+c.video.readyState:'iframe ready');
+  trace(c.kind,'ready',c.started,'readyState '+c.video.readyState);
   c.ready=true;
   c.progress=performance.now();
-  c.duration=(c.yt?c.yt.getDuration():c.video.duration)||0;
+  c.duration=c.video.duration||0;
   if(position>=c.duration && c.duration>0)position=0;
-  if(position && !c.yt)seek(position);
+  if(position)seek(position);
   $('#controls').hidden=false;
   $('#message').textContent='';
   settings();
@@ -133,8 +105,8 @@ function tick(){
   const c=current;
   if(!c)return;
   if(c.ready){
-    const time=(c.yt?c.yt.getCurrentTime():c.video.currentTime)||0;
-    c.duration=(c.yt?c.yt.getDuration():c.video.duration)||0;
+    const time=c.video.currentTime||0;
+    c.duration=c.video.duration||0;
     if(time!==c.last){
       c.progress=performance.now();
       c.last=time;
@@ -152,32 +124,11 @@ setInterval(()=>{if(wanted)save()},3000);
 window.addEventListener('pagehide',save);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
-async function youtube(c,id){
-  if(!window.YT?.Player)await library('https://www.youtube.com/iframe_api');
-  if(c!==current)return;
-  const mount=document.createElement('div');
-  $('#screen').append(mount);
-  c.yt=new YT.Player(mount,{
-    videoId:id,playerVars:{playsinline:1,start:Math.floor(position),origin:location.origin},
-    events:{
-      onReady:()=>ready(c),
-      onError:e=>next(c,'YouTube '+e.data),
-      onAutoplayBlocked:()=>{if(c===current)playing(false)},
-      onStateChange:({data})=>{
-        if(c!==current)return;
-        if(data===1){c.ended=false;playing(true)}
-        if(data===2){playing(false);save()}
-        if(data===0)ended(c);
-      }
-    }
-  });
-}
-
 async function media(c,url){
   const v=c.video=document.createElement('video');
   v.playsInline=true;
   v.preload='auto';
-  if(/^https:\/\//i.test(image))v.poster=image;
+  if(candidates(image).length)v.poster=image;
   $('#screen').append(v);
   v.oncanplay=()=>ready(c);
   v.onplay=()=>{if(c===current){c.ended=false;playing(true)}};
@@ -221,7 +172,6 @@ function next(previous,reason='failed'){
     trace(previous.kind,reason,previous.started);
     previous.hls?.destroy();
     previous.dash?.reset();
-    previous.yt?.destroy();
     if(previous.video){
       previous.video.pause();
       previous.video.removeAttribute('src');
@@ -233,8 +183,9 @@ function next(previous,reason='failed'){
   $('#quality').onchange=null;
   const url=sources.shift();
   if(!url && fallbackPending){
+    const action=fallbackPending;
     fallbackPending=false;
-    loadDirect();
+    if(action==='resolve')resolve(true);else loadDirect();
     return;
   }
   if(!url){
@@ -245,11 +196,11 @@ function next(previous,reason='failed'){
   }
   const started=performance.now();
   if(debug)trace('Chosen URL','candidate',started,safeJSON(url));
-  const kind=url.startsWith('yt:')?'YouTube':new URL(url).pathname.match(/\.(m3u8|mpd|mp4)$/i)?.[1]||'media';
+  const kind=new URL(url).pathname.match(/\.(m3u8|mpd|mp4)$/i)?.[1]||'media';
   const c=current={progress:started,started,kind};
   trace(kind,'loading',started,sources.length+' backups');
   $('#message').textContent='Loading lecture…';
-  (url.startsWith('yt:')?youtube(c,url.slice(3)):media(c,url)).catch(()=>next(c));
+  media(c,url).catch(()=>next(c));
 }
 let fallbackPending=false;
 const tried=new Set();
@@ -264,12 +215,13 @@ async function loadDirect(){
     sources=candidates(directMedia(row)).filter(url=>!tried.has(url));
   }
   if(debug)trace('Direct candidates',sources.length,0,safeJSON(sources));
+  sources.forEach(url=>tried.add(url));
   next(current);
 }
 
-async function resolve(){
+async function resolve(backup=false){
   $('#retry').hidden=true;
-  tried.clear();
+  if(!backup)tried.clear();
   sources=[];
   const directOnly=!nt && !childId && topic && /^\d+$/.test(params.get('position')||'');
   const valid=nt ? /^\d+$/.test(childId) : !!scheduleId({_id:childId});
@@ -280,7 +232,11 @@ async function resolve(){
     return;
   }
   $('#message').textContent='Connecting…';
-  fallbackPending=!!(!nt && topic && !directOnly);
+  fallbackPending=!backup && !nt && topic && !directOnly;
+  if(fallbackPending && params.get('direct')==='1'){
+    fallbackPending='resolve';
+    return loadDirect();
+  }
   if(directOnly)return loadDirect();
   const query=new URLSearchParams({bid,sid,childId,vid:vid||(nt?childId:''),type:'vod'});
   if(!nt && topic)query.set('topic_id',topic);
@@ -289,12 +245,12 @@ async function resolve(){
   const result=await requestJSON('resolve-stream',endpoint+'?'+query,
     {cache:'no-store',signal:AbortSignal.timeout(topic?120000:30000)});
   if(!result || result.source==='contents')fallbackPending=false;
-  sources=candidates(result);
+  sources=candidates(result).filter(url=>!tried.has(url));
   for(const url of sources)tried.add(url);
   if(debug)trace('Candidates',sources.length,0,safeJSON(sources));
   next(current);
 }
-$('#retry').onclick=resolve;
+$('#retry').onclick=()=>resolve();
 $('#play').onclick=()=>toggle();
 $('#prev').onclick=()=>seek(position-10);
 $('#next').onclick=()=>seek(position+10);
